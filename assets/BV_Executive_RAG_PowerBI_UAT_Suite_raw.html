@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Executive RAG Report, Power BI/Excel Mockup &amp; UAT Defect Triage Suite — Bureau Veritas NA Payroll</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    .tab-btn.active { background-color: #0F2942; color: #FFFFFF; }
+    .rag-green { background-color: #DCFCE7; color: #166534; border-color: #86EFAC; }
+    .rag-amber { background-color: #FEF3C7; color: #92400E; border-color: #FCD34D; }
+    .rag-red { background-color: #FEE2E2; color: #991B1B; border-color: #FCA5A5; }
+    .rag-blue { background-color: #DBEAFE; color: #1E40AF; border-color: #93C5FD; }
+    .excel-mode .bi-card { border-radius: 2px; border: 1px solid #94A3B8; box-shadow: none; }
+    .excel-mode .bi-canvas { background-color: #F8FAFC; background-image: linear-gradient(to right, #E2E8F0 1px, transparent 1px), linear-gradient(to bottom, #E2E8F0 1px, transparent 1px); background-size: 28px 24px; }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #FFFFFF !important; }
+      #view-rag { display: block !important; }
+      #view-bi, #view-uat { display: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen">
+
+  <!-- Top Navigation Header -->
+  <header class="bg-[#0F2942] text-white sticky top-0 z-30 shadow-md no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="px-2 py-0.5 text-xs font-bold uppercase tracking-wider rounded bg-amber-400 text-slate-900">PM Portfolio Suite</span>
+          <span class="text-xs text-slate-300">Bureau Veritas NA Payroll &amp; SAP SF-to-ADP</span>
+        </div>
+        <h1 class="text-base sm:text-lg font-bold tracking-tight mt-0.5">Executive RAG Report, Power BI/Excel Mockup &amp; UAT Defect Triage</h1>
+      </div>
+      <nav class="flex items-center gap-1.5 bg-slate-800/70 p-1 rounded-lg" aria-label="Suite Sections">
+        <button id="tab-rag" type="button" class="tab-btn active px-3 py-1.5 rounded-md text-xs sm:text-sm font-semibold transition">1-Page RAG Report</button>
+        <button id="tab-bi" type="button" class="tab-btn px-3 py-1.5 rounded-md text-xs sm:text-sm font-semibold text-slate-200 hover:text-white transition">Power BI / Excel Mockup</button>
+        <button id="tab-uat" type="button" class="tab-btn px-3 py-1.5 rounded-md text-xs sm:text-sm font-semibold text-slate-200 hover:text-white transition">UAT &amp; Defect Triage</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-5 space-y-6">
+
+    <!-- ===================================================================== -->
+    <!-- TAB 1: 1-PAGE EXECUTIVE RAG STATUS REPORT                             -->
+    <!-- ===================================================================== -->
+    <section id="view-rag" class="space-y-4">
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+        <!-- Executive Banner -->
+        <div class="bg-[#0F2942] text-white px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold">Executive RAG Status Report — Bureau Veritas NA Payroll &amp; SAP SF-ADP</h2>
+            <p class="text-xs text-slate-300 mt-1">Period: P06 (Nov 27, 2026) &nbsp;|&nbsp; 19 NA Entities (16 US, 3 CA; 9,000+ Staff; 7 Direct Groups) &nbsp;|&nbsp; PM: Shubham Mohanty &nbsp;|&nbsp; Sponsor: NA Payroll Director</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <div id="rag-overall-badge" class="px-3.5 py-2 rounded-lg border-2 rag-amber text-center">
+              <div class="text-[10px] font-bold uppercase tracking-wider">Overall Health</div>
+              <div id="rag-overall-text" class="text-sm font-extrabold">AMBER — HOLD GATE</div>
+            </div>
+            <button id="btn-print-rag" type="button" class="no-print px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold border border-white/20 transition">Print 1-Page</button>
+          </div>
+        </div>
+
+        <!-- Governance RAG Pills + Reconciled EVM KPIs -->
+        <div class="p-4 sm:p-5 grid grid-cols-1 lg:grid-cols-12 gap-4 bg-slate-50 border-b border-slate-200">
+          <div class="lg:col-span-5 bg-white p-3.5 rounded-lg border border-slate-200">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2.5">Governance Dimension RAG</div>
+            <div class="grid grid-cols-5 gap-2 text-center">
+              <div class="p-2 rounded-md border rag-green"><div class="text-[11px] font-semibold text-slate-800">Schedule</div><div class="text-xs font-extrabold mt-0.5">GREEN</div></div>
+              <div class="p-2 rounded-md border rag-green"><div class="text-[11px] font-semibold text-slate-800">Budget</div><div class="text-xs font-extrabold mt-0.5">GREEN</div></div>
+              <div class="p-2 rounded-md border rag-green"><div class="text-[11px] font-semibold text-slate-800">Scope</div><div class="text-xs font-extrabold mt-0.5">GREEN</div></div>
+              <div id="dim-quality-pill" class="p-2 rounded-md border rag-amber"><div class="text-[11px] font-semibold text-slate-800">Quality</div><div id="dim-quality-txt" class="text-xs font-extrabold mt-0.5">AMBER</div></div>
+              <div id="dim-risk-pill" class="p-2 rounded-md border rag-amber"><div class="text-[11px] font-semibold text-slate-800">Risk</div><div id="dim-risk-txt" class="text-xs font-extrabold mt-0.5">AMBER</div></div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 bg-white p-3.5 rounded-lg border border-slate-200">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2.5">Reconciled EVM &amp; Operational Telemetry (Live USD Baseline)</div>
+            <div class="grid grid-cols-2 sm:grid-cols-6 gap-2 text-center">
+              <div class="p-2 rounded-md bg-slate-50 border border-slate-200"><div class="text-[10px] text-slate-500">Revised BAC</div><div class="text-sm font-extrabold text-[#0F2942]">$319.5K</div><div class="text-[10px] text-slate-500">+$9.5K CRs</div></div>
+              <div class="p-2 rounded-md bg-slate-50 border border-slate-200"><div class="text-[10px] text-slate-500">CPI / SPI</div><div class="text-sm font-extrabold text-[#0F2942]">0.99 / 0.96</div><div class="text-[10px] text-slate-500">TCPI 1.05</div></div>
+              <div class="p-2 rounded-md bg-slate-50 border border-slate-200"><div class="text-[10px] text-slate-500">EAC / VAC</div><div class="text-sm font-extrabold text-[#0F2942]">$322.7K</div><div class="text-[10px] text-slate-500">-$3,227</div></div>
+              <div class="p-2 rounded-md bg-slate-50 border border-slate-200"><div class="text-[10px] text-slate-500">Reserve</div><div class="text-sm font-extrabold text-[#0F2942]">$25.5K</div><div class="text-[10px] text-slate-500">of $31.95K</div></div>
+              <div class="p-2 rounded-md bg-slate-50 border border-slate-200"><div class="text-[10px] text-slate-500">UAT Pass</div><div id="rag-uat-rate" class="text-sm font-extrabold text-[#0F2942]">85.0%</div><div id="rag-uat-sub" class="text-[10px] text-slate-500">17/20 (1 P1)</div></div>
+              <div class="p-2 rounded-md bg-slate-50 border border-slate-200"><div class="text-[10px] text-slate-500">Payroll SLA</div><div class="text-sm font-extrabold text-[#0F2942]">99.5%</div><div class="text-[10px] text-slate-500">34h TAT</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Two-Column Executive Content -->
+        <div class="p-4 sm:p-5 grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <!-- Left Column -->
+          <div class="space-y-4">
+            <div>
+              <h3 class="text-sm font-bold text-[#0F2942] border-b-2 border-[#0F2942] pb-1 mb-2.5">Workstream Health Summary</h3>
+              <div class="overflow-x-auto">
+                <table class="w-full text-xs border-collapse">
+                  <thead>
+                    <tr class="bg-[#0F2942] text-white">
+                      <th class="py-2 px-2.5 text-left">Workstream (WBS)</th>
+                      <th class="py-2 px-2 text-right">Done</th>
+                      <th class="py-2 px-2 text-right">CPI</th>
+                      <th class="py-2 px-2 text-right">SPI</th>
+                      <th class="py-2 px-2 text-center">RAG</th>
+                    </tr>
+                  </thead>
+                  <tbody id="rag-ws-tbody" class="divide-y divide-slate-200"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="text-sm font-bold text-[#0F2942] border-b-2 border-[#0F2942] pb-1 mb-2.5">Key Accomplishments (Period P06)</h3>
+              <ul class="space-y-1.5 text-xs text-slate-700 list-disc pl-4">
+                <li><strong>Parallel Run #1 Accuracy:</strong> Validated 99.5% gross-to-net parity across 4 US ($4.5M+ USD) and 3 CA ($2.0M+ CAD) groups with 100% on-time Wed EST submission.</li>
+                <li><strong>UAT Execution Velocity:</strong> Completed 19 of 20 scripted UAT scenarios (17 Passed; 9 defects closed covering FICA cap, 401(k) catch-up, NACHA/EFT files, and GL balancing).</li>
+                <li><strong>Offshore SLA Control:</strong> Sustained 34h avg inquiry resolution TAT (&lt;48h SLA) across the 8-person IST squad during overlapping bi-weekly intake and close tracks.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Right Column -->
+          <div class="space-y-4">
+            <div>
+              <h3 class="text-sm font-bold text-[#0F2942] border-b-2 border-[#0F2942] pb-1 mb-2.5">Top Escalations (RAID &amp; UAT Defects)</h3>
+              <div class="overflow-x-auto">
+                <table class="w-full text-xs border-collapse">
+                  <thead>
+                    <tr class="bg-[#0F2942] text-white">
+                      <th class="py-2 px-2 text-left">ID</th>
+                      <th class="py-2 px-2 text-left">Issue / Risk &amp; Impact</th>
+                      <th class="py-2 px-2 text-left">Owner</th>
+                      <th class="py-2 px-2 text-center">Sev / Due</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-200">
+                    <tr class="hover:bg-slate-50">
+                      <td class="py-2 px-2 font-bold">DEF-01<br><span class="text-[10px] font-normal text-slate-500">RSK-01</span></td>
+                      <td class="py-2 px-2">SAP SF-ADP XML truncation drops CA tax codes; blocks UAT-19 sign-off.</td>
+                      <td class="py-2 px-2">SAP/ADP Lead</td>
+                      <td class="py-2 px-2 text-center"><span class="px-1.5 py-0.5 rounded font-bold text-[10px] rag-red">P1</span><div class="text-[10px] text-slate-500 mt-0.5">Nov 29</div></td>
+                    </tr>
+                    <tr class="bg-slate-50/70 hover:bg-slate-50">
+                      <td class="py-2 px-2 font-bold">DEF-02<br><span class="text-[10px] font-normal text-slate-500">RSK-04</span></td>
+                      <td class="py-2 px-2">Quebec QPP/QPIP ceiling proration variance on inter-province transfers.</td>
+                      <td class="py-2 px-2">CA Lead</td>
+                      <td class="py-2 px-2 text-center"><span class="px-1.5 py-0.5 rounded font-bold text-[10px] rag-amber">P2</span><div class="text-[10px] text-slate-500 mt-0.5">Nov 30</div></td>
+                    </tr>
+                    <tr class="hover:bg-slate-50">
+                      <td class="py-2 px-2 font-bold">RSK-07</td>
+                      <td class="py-2 px-2">Wed EST cutoff compression if DEF-01 retest slips past Dec 1; fallback ready.</td>
+                      <td class="py-2 px-2">S. Mohanty</td>
+                      <td class="py-2 px-2 text-center"><span class="px-1.5 py-0.5 rounded font-bold text-[10px] rag-amber">HIGH</span><div class="text-[10px] text-slate-500 mt-0.5">Dec 02</div></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="text-sm font-bold text-[#0F2942] border-b-2 border-[#0F2942] pb-1 mb-2.5">Next 2-Week Milestones (Nov 28 – Dec 11)</h3>
+              <ul class="space-y-1.5 text-xs text-slate-700 list-disc pl-4">
+                <li><strong>Nov 29–30:</strong> Deploy DEF-01 SAP schema hotfix and complete DEF-02 Quebec QPP retest.</li>
+                <li><strong>Dec 01–02:</strong> Run UAT-19 full parallel reconciliation (&lt;0.05% variance) &amp; UAT Exit Sign-Off.</li>
+                <li><strong>Dec 04:</strong> Steering Committee Go/No-Go Gate for Cycle 25 live cutover (Wed Dec 9 cutoff, Fri Dec 11 payday).</li>
+              </ul>
+            </div>
+
+            <div class="bg-amber-50 border-l-4 border-amber-500 rounded-r-lg p-3 text-xs text-slate-800">
+              <strong class="text-amber-900">Executive Decisions Needed (Nov 30):</strong> (1) Approve $4,200 draw from PM Contingency Reserve ($25,450 remaining) for weekend SAP middleware hotfix on DEF-01. (2) Confirm Dec 4 Go/No-Go gate remains contingent on 0 open P1/P2 defects and &gt;=95% UAT pass rate.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 2: INTERACTIVE POWER BI / EXCEL DASHBOARD MOCKUP                  -->
+    <!-- ===================================================================== -->
+    <section id="view-bi" class="hidden space-y-4">
+      <!-- BI Toolbar & Slicers -->
+      <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm flex flex-wrap items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-3">
+          <div>
+            <label for="slicer-ws" class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">Workstream Slicer</label>
+            <select id="slicer-ws" class="mt-1 text-xs font-medium border border-slate-300 rounded-md px-2.5 py-1.5 bg-white">
+              <option value="ALL">All Workstreams (WS-01 – WS-06)</option>
+              <option value="WS-01">WS-01 Governance &amp; Charter</option>
+              <option value="WS-02">WS-02 Jira/Confluence &amp; DoR/DoD</option>
+              <option value="WS-03">WS-03 60-Task EST/IST Schedule</option>
+              <option value="WS-04">WS-04 ADP Consolidation (4 US / 3 CA)</option>
+              <option value="WS-05">WS-05 SAP SF-ADP Schema &amp; UAT</option>
+              <option value="WS-06">WS-06 Statutory Close &amp; Cutover</option>
+            </select>
+          </div>
+          <div>
+            <label for="slicer-rag" class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">RAG Filter</label>
+            <select id="slicer-rag" class="mt-1 text-xs font-medium border border-slate-300 rounded-md px-2.5 py-1.5 bg-white">
+              <option value="ALL">All RAG Statuses</option>
+              <option value="GREEN">GREEN Only</option>
+              <option value="AMBER">AMBER Only</option>
+              <option value="RED">RED Only</option>
+            </select>
+          </div>
+          <div>
+            <label for="slicer-period" class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">S-Curve Cutoff</label>
+            <select id="slicer-period" class="mt-1 text-xs font-medium border border-slate-300 rounded-md px-2.5 py-1.5 bg-white">
+              <option value="6">Through P06 (Current)</option>
+              <option value="5">Through P05</option>
+              <option value="4">Through P04</option>
+              <option value="3">Through P03</option>
+            </select>
+          </div>
+          <button id="btn-reset-slicers" type="button" class="mt-4 px-2.5 py-1.5 text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-md transition">Reset Slicers</button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <span class="text-[11px] font-semibold text-slate-500">Canvas Style:</span>
+          <button id="btn-mode-pbi" type="button" class="px-3 py-1.5 text-xs font-semibold rounded-md bg-amber-500 text-slate-950 shadow-sm">Power BI</button>
+          <button id="btn-mode-xls" type="button" class="px-3 py-1.5 text-xs font-semibold rounded-md bg-slate-100 text-slate-700 hover:bg-slate-200">Excel Grid</button>
+        </div>
+      </div>
+
+      <!-- BI Canvas -->
+      <div id="bi-canvas-wrap" class="bi-canvas rounded-xl p-1 space-y-4">
+        <!-- Dynamic KPI Row -->
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+          <div class="bi-card bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm">
+            <div class="text-[11px] font-semibold text-slate-500 uppercase">Selected BAC</div>
+            <div id="bi-kpi-bac" class="text-xl font-extrabold text-[#0F2942] mt-1">$319,500</div>
+            <div class="text-[11px] text-slate-500 mt-0.5">Live USD Baseline</div>
+          </div>
+          <div class="bi-card bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm">
+            <div class="text-[11px] font-semibold text-slate-500 uppercase">Earned Value (EV)</div>
+            <div id="bi-kpi-ev" class="text-xl font-extrabold text-emerald-700 mt-1">$190,080</div>
+            <div id="bi-kpi-pv" class="text-[11px] text-slate-500 mt-0.5">vs. PV $198,000</div>
+          </div>
+          <div class="bi-card bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm">
+            <div class="text-[11px] font-semibold text-slate-500 uppercase">Actual Cost (AC)</div>
+            <div id="bi-kpi-ac" class="text-xl font-extrabold text-slate-800 mt-1">$192,000</div>
+            <div id="bi-kpi-cv" class="text-[11px] text-amber-700 mt-0.5">CV: -$1,920</div>
+          </div>
+          <div class="bi-card bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm">
+            <div class="text-[11px] font-semibold text-slate-500 uppercase">CPI (Cost Eff.)</div>
+            <div id="bi-kpi-cpi" class="text-xl font-extrabold text-[#0F2942] mt-1">0.99</div>
+            <div class="text-[11px] text-slate-500 mt-0.5">Green &gt;= 0.95</div>
+          </div>
+          <div class="bi-card bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm">
+            <div class="text-[11px] font-semibold text-slate-500 uppercase">SPI (Sched Eff.)</div>
+            <div id="bi-kpi-spi" class="text-xl font-extrabold text-[#0F2942] mt-1">0.96</div>
+            <div class="text-[11px] text-slate-500 mt-0.5">Green &gt;= 0.95</div>
+          </div>
+        </div>
+
+        <!-- Charts Row -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="bi-card bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="text-sm font-bold text-[#0F2942]">Workstream BAC vs. Earned Value vs. Actual Cost</h3>
+              <span class="text-[11px] text-slate-400">USD ($)</span>
+            </div>
+            <div class="relative h-72">
+              <canvas id="chart-ws-bar"></canvas>
+            </div>
+          </div>
+
+          <div class="bi-card bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="text-sm font-bold text-[#0F2942]">Cumulative EVM S-Curve (PV, EV, AC)</h3>
+              <span class="text-[11px] text-slate-400">Periods P01–P06</span>
+            </div>
+            <div class="relative h-72">
+              <canvas id="chart-scurve"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Power BI DAX & Star-Schema Blueprint -->
+        <div class="bi-card bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h3 class="text-sm font-bold text-[#0F2942]">Power BI Star-Schema Data Model &amp; DAX Measures</h3>
+              <p class="text-xs text-slate-500">Directly mirrors the <code class="bg-slate-100 px-1 rounded">PowerBI_Data_Model</code> tab in the companion Excel workbook.</p>
+            </div>
+            <button id="btn-toggle-dax" type="button" class="px-3 py-1.5 text-xs font-semibold rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700">Hide DAX Blueprint</button>
+          </div>
+          <div id="dax-panel" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+            <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+              <div class="font-bold text-[#0F2942] mb-1">Portfolio CPI</div>
+              <code class="block font-mono text-[11px] text-slate-700 break-all">DIVIDE(SUM(Fact_Workstream_EVM[Earned Value (EV)]), SUM(Fact_Workstream_EVM[Actual Cost (AC)]), 0)</code>
+            </div>
+            <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+              <div class="font-bold text-[#0F2942] mb-1">Portfolio SPI</div>
+              <code class="block font-mono text-[11px] text-slate-700 break-all">DIVIDE(SUM(Fact_Workstream_EVM[Earned Value (EV)]), SUM(Fact_Workstream_EVM[Planned Value (PV)]), 0)</code>
+            </div>
+            <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+              <div class="font-bold text-[#0F2942] mb-1">Forecast EAC (Typical)</div>
+              <code class="block font-mono text-[11px] text-slate-700 break-all">DIVIDE(SUM(Fact_Workstream_EVM[Revised BAC]), [Portfolio CPI], 0)</code>
+            </div>
+            <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+              <div class="font-bold text-[#0F2942] mb-1">Open P1/P2 Go-Live Gate</div>
+              <code class="block font-mono text-[11px] text-slate-700 break-all">CALCULATE(COUNTROWS(Defect_Triage_Matrix), Severity IN {"P1 - Blocker","P2 - High"}, Status &lt;&gt; "Closed")</code>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 3: UAT TEST PLAN & DEFECT TRIAGE MATRIX                           -->
+    <!-- ===================================================================== -->
+    <section id="view-uat" class="hidden space-y-5">
+      <!-- Live Exit Gate Banner + What-If Simulator -->
+      <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+          <div>
+            <h2 class="text-base font-bold text-[#0F2942]">UAT Exit Gate &amp; Go-Live Readiness Monitor</h2>
+            <p class="text-xs text-slate-500">Simulate resolving P1/P2 defects below to preview real-time Go/No-Go gate transition.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="btn-sim-resolve" type="button" class="px-3 py-1.5 text-xs font-semibold rounded-md bg-emerald-600 hover:bg-emerald-700 text-white transition">Simulate DEF-01 &amp; DEF-02 Resolved</button>
+            <button id="btn-sim-reset" type="button" class="px-3 py-1.5 text-xs font-semibold rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 transition">Reset to Live P06</button>
+          </div>
+        </div>
+        <div id="gate-cards" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5"></div>
+      </div>
+
+      <!-- Severity x Priority Defect Triage Matrix -->
+      <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h3 class="text-sm font-bold text-[#0F2942]">Defect Triage Matrix (Severity × Priority SLA Governance)</h3>
+            <p class="text-xs text-slate-500">Click any severity row to filter the Defect Register below.</p>
+          </div>
+          <button id="btn-clear-sev" type="button" class="px-2.5 py-1 text-xs font-semibold rounded bg-slate-100 hover:bg-slate-200 text-slate-700">Show All Severities</button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs border-collapse">
+            <thead>
+              <tr class="bg-[#0F2942] text-white">
+                <th class="py-2 px-2.5 text-left">Severity Tier</th>
+                <th class="py-2 px-2 text-center">Priority</th>
+                <th class="py-2 px-2.5 text-left">Business Impact</th>
+                <th class="py-2 px-2 text-center">Response SLA</th>
+                <th class="py-2 px-2 text-center">Resolution SLA</th>
+                <th class="py-2 px-2.5 text-left">Go-Live Gate Rule</th>
+                <th class="py-2 px-2 text-right">Open</th>
+                <th class="py-2 px-2 text-right">Closed</th>
+              </tr>
+            </thead>
+            <tbody id="sla-tbody" class="divide-y divide-slate-200"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Active & Resolved Defect Register -->
+      <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+          <h3 class="text-sm font-bold text-[#0F2942]">Defect Register (DEF-01 – DEF-12) <span id="def-filter-label" class="text-xs font-normal text-slate-500 ml-1"></span></h3>
+          <div class="flex items-center gap-2">
+            <select id="filter-def-status" class="text-xs border border-slate-300 rounded-md px-2.5 py-1.5 bg-white">
+              <option value="ALL">All Statuses</option>
+              <option value="OPEN_ONLY">Active / Open Only</option>
+              <option value="Closed">Closed Only</option>
+            </select>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs border-collapse">
+            <thead>
+              <tr class="bg-[#0F2942] text-white">
+                <th class="py-2 px-2 text-left">Defect ID</th>
+                <th class="py-2 px-2 text-center">UAT Ref</th>
+                <th class="py-2 px-2 text-center">WBS / RAID</th>
+                <th class="py-2 px-2 text-left">Severity</th>
+                <th class="py-2 px-2 text-left">Summary</th>
+                <th class="py-2 px-2 text-left">Owner</th>
+                <th class="py-2 px-2 text-center">Status</th>
+                <th class="py-2 px-2 text-center">Action</th>
+              </tr>
+            </thead>
+            <tbody id="def-tbody" class="divide-y divide-slate-200"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 20-Case UAT Test Plan -->
+      <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+          <div>
+            <h3 class="text-sm font-bold text-[#0F2942]">UAT Test Execution Register (20 US &amp; Canada Payroll Scenarios)</h3>
+            <p class="text-xs text-slate-500">Filter by module, region, or status.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="uat-search" type="text" placeholder="Search scenario or ID..." class="text-xs border border-slate-300 rounded-md px-2.5 py-1.5 w-44">
+            <select id="filter-uat-region" class="text-xs border border-slate-300 rounded-md px-2.5 py-1.5 bg-white">
+              <option value="ALL">All Regions</option>
+              <option value="US">US</option>
+              <option value="Canada">Canada</option>
+              <option value="US / CA">US / CA</option>
+            </select>
+            <select id="filter-uat-status" class="text-xs border border-slate-300 rounded-md px-2.5 py-1.5 bg-white">
+              <option value="ALL">All Statuses</option>
+              <option value="PASS">PASS</option>
+              <option value="FAIL">FAIL</option>
+              <option value="BLOCKED">BLOCKED</option>
+            </select>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs border-collapse">
+            <thead>
+              <tr class="bg-[#0F2942] text-white">
+                <th class="py-2 px-2 text-left">Test ID</th>
+                <th class="py-2 px-2 text-left">Module</th>
+                <th class="py-2 px-2 text-center">Region</th>
+                <th class="py-2 px-2 text-left">Test Scenario</th>
+                <th class="py-2 px-2 text-left">Actual Result</th>
+                <th class="py-2 px-2 text-center">Status</th>
+                <th class="py-2 px-2 text-center">Defect</th>
+              </tr>
+            </thead>
+            <tbody id="uat-tbody" class="divide-y divide-slate-200"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Defect Detail Modal -->
+  <div id="defect-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-xl max-w-lg w-full shadow-xl border border-slate-200 overflow-hidden">
+      <div class="bg-[#0F2942] text-white px-5 py-3 flex items-center justify-between">
+        <h4 id="modal-title" class="text-sm font-bold">Defect Details</h4>
+        <button id="btn-close-modal" type="button" class="text-slate-300 hover:text-white text-lg font-bold leading-none">&times;</button>
+      </div>
+      <div id="modal-body" class="p-5 space-y-3 text-xs text-slate-700"></div>
+      <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex justify-end gap-2">
+        <button id="btn-toggle-def-status" type="button" class="px-3 py-1.5 rounded-md bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">Toggle Closed / Active</button>
+        <button id="btn-close-modal-2" type="button" class="px-3 py-1.5 rounded-md bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-semibold">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const WORKSTREAMS = [
+      { id: "WS-01", name: "Governance & Hybrid Charter", region: "US / CA", bac: 25000, pv: 25000, ev: 25000, ac: 24750, done: 100, rag: "GREEN" },
+      { id: "WS-02", name: "Jira/Confluence & DoR/DoD", region: "US / CA", bac: 22000, pv: 22000, ev: 22000, ac: 22000, done: 100, rag: "GREEN" },
+      { id: "WS-03", name: "60-Task EST/IST Schedule", region: "US / CA", bac: 36500, pv: 31000, ev: 30380, ac: 30380, done: 85, rag: "GREEN" },
+      { id: "WS-04", name: "ADP Consolidation (4 US / 3 CA)", region: "US / CA", bac: 70500, pv: 42000, ev: 43380, ac: 41290, done: 90, rag: "GREEN" },
+      { id: "WS-05", name: "SAP SF-ADP Schema & UAT (WBS-05)", region: "US / CA", bac: 99000, pv: 50000, ev: 43000, ac: 46720, done: 72, rag: "RED" },
+      { id: "WS-06", name: "Statutory Close & Cutover", region: "US / CA", bac: 66500, pv: 28000, ev: 26320, ac: 26860, done: 65, rag: "AMBER" }
+    ];
+
+    const PERIODS = [
+      { p: "P01", pv: 28000, ev: 28000, ac: 27500 },
+      { p: "P02", pv: 58000, ev: 56800, ac: 56200 },
+      { p: "P03", pv: 92000, ev: 89200, ac: 89800 },
+      { p: "P04", pv: 128000, ev: 123500, ac: 124600 },
+      { p: "P05", pv: 164000, ev: 157400, ac: 158900 },
+      { p: "P06", pv: 198000, ev: 190080, ac: 192000 }
+    ];
+
+    const SLA_TIERS = [
+      { sev: "P1 - Blocker", pri: "Critical", impact: "Payroll failure, tax miscalculation, or schema drop", resp: "2 Hours", res: "24 Hours", rule: "Hard Stop — Blocks Go-Live", badge: "rag-red" },
+      { sev: "P2 - High", pri: "Urgent", impact: "Statutory/proration defect with manual workaround", resp: "4 Hours", res: "48 Hours", rule: "Blocks UAT Exit w/o Waiver", badge: "rag-amber" },
+      { sev: "P3 - Medium", pri: "Normal", impact: "Workflow/mailbox automation or non-pay report bug", resp: "1 Bus. Day", res: "5 Bus. Days", rule: "Fix in Sprint / Hypercare", badge: "rag-blue" },
+      { sev: "P4 - Low", pri: "Low", impact: "Cosmetic UI, payslip alignment, or minor label text", resp: "2 Bus. Days", res: "Next Sprint", rule: "Defer to Post-Cutover Backlog", badge: "bg-slate-100 text-slate-700" }
+    ];
+
+    const INITIAL_UAT = [
+      { id: "UAT-01", mod: "SAP SF-ADP Sync", reg: "US / CA", scen: "New hire employee master sync (SF to ADP)", actual: "All 42 test hires synced cleanly", status: "PASS", def: "None" },
+      { id: "UAT-02", mod: "SAP SF-ADP Sync", reg: "US", scen: "Mid-cycle salary & cost-center change sync", actual: "Matched SF effective dates", status: "PASS", def: "None" },
+      { id: "UAT-03", mod: "SAP SF-ADP Sync", reg: "Canada", scen: "XML payload sync for CA tax-code & cost-center", actual: "XML truncated >12 chars on CA codes", status: "FAIL", def: "DEF-01" },
+      { id: "UAT-04", mod: "SAP SF-ADP Sync", reg: "US / CA", scen: "Termination status & final pay date feed", actual: "Inactive flag triggered accurately", status: "PASS", def: "None" },
+      { id: "UAT-05", mod: "US Gross-to-Net", reg: "US", scen: "Salaried exempt & hourly non-exempt OT (FLSA)", actual: "Variance $0.00 across 150 records", status: "PASS", def: "None" },
+      { id: "UAT-06", mod: "US Gross-to-Net", reg: "US", scen: "Federal, State, & multi-state reciprocity tax", actual: "100% match across 16 US entities", status: "PASS", def: "None" },
+      { id: "UAT-07", mod: "US Gross-to-Net", reg: "US", scen: "FICA OASDI wage base cap & Additional Medicare", actual: "Passed after DEF-05 fix retest", status: "PASS", def: "DEF-05" },
+      { id: "UAT-08", mod: "US Gross-to-Net", reg: "US", scen: "401(k) pre-tax, Roth & age 50+ catch-up limits", actual: "Passed after DEF-04 fix retest", status: "PASS", def: "DEF-04" },
+      { id: "UAT-09", mod: "CA Statutory", reg: "Canada", scen: "CRA Federal/Provincial tax & CPP/EI deductions", actual: "Verified across 3 CA entities", status: "PASS", def: "None" },
+      { id: "UAT-10", mod: "CA Statutory", reg: "Canada", scen: "CPP2 second additional tier ceiling validation", actual: "100% match on high-earner sample", status: "PASS", def: "None" },
+      { id: "UAT-11", mod: "CA Statutory", reg: "Canada", scen: "Quebec QPP/QPIP ceiling on inter-province move", actual: "Over-deducted QPIP on 4 transfers", status: "FAIL", def: "DEF-02" },
+      { id: "UAT-12", mod: "CA Statutory", reg: "Canada", scen: "Automated Record of Employment (ROE) XML", actual: "Validated against Service Canada", status: "PASS", def: "None" },
+      { id: "UAT-13", mod: "Off-Cycle/Retro", reg: "US", scen: "Retroactive merit increase spanning 3 cycles", actual: "Passed after DEF-08 OT fix", status: "PASS", def: "DEF-08" },
+      { id: "UAT-14", mod: "Off-Cycle/Retro", reg: "US / CA", scen: "Involuntary termination final pay & garnishment", actual: "Passed after DEF-09 retest", status: "PASS", def: "DEF-09" },
+      { id: "UAT-15", mod: "Off-Cycle/Retro", reg: "US / CA", scen: "Leave of absence (FMLA/STD) pay proration", actual: "Matched HRIS leave calendar", status: "PASS", def: "None" },
+      { id: "UAT-16", mod: "Bank & GL", reg: "US", scen: "NACHA ACH direct deposit file generation", actual: "Bank test portal accepted file", status: "PASS", def: "DEF-06" },
+      { id: "UAT-17", mod: "Bank & GL", reg: "Canada", scen: "CPA 005 EFT direct deposit & holiday offset", actual: "Accepted by RBC test gateway", status: "PASS", def: "DEF-07" },
+      { id: "UAT-18", mod: "Bank & GL", reg: "US / CA", scen: "ADP to Finance General Ledger (GL) balanced", actual: "Passed after DEF-10 rounding fix", status: "PASS", def: "DEF-10" },
+      { id: "UAT-19", mod: "Parallel Run", reg: "US / CA", scen: "Full 7-group parallel variance <0.05% sign-off", actual: "Blocked pending DEF-01 schema fix", status: "BLOCKED", def: "DEF-01" },
+      { id: "UAT-20", mod: "Parallel Run", reg: "US / CA", scen: "Bi-weekly Wed 3PM EST cutoff & <48h SLA drill", actual: "Completed with 34h avg TAT", status: "PASS", def: "None" }
+    ];
+
+    const INITIAL_DEFECTS = [
+      { id: "DEF-01", uat: "UAT-03", wbs: "WBS-05 / RSK-01", mod: "SAP SF-ADP Sync", sev: "P1 - Blocker", sum: "XML schema truncates CA tax-code/cost-center >12 chars", root: "Interface Mapping", owner: "SAP/ADP Lead", status: "In Fix", date: "2026-11-29" },
+      { id: "DEF-02", uat: "UAT-11", wbs: "WBS-05 / RSK-04", mod: "CA Statutory", sev: "P2 - High", sum: "Quebec QPP/QPIP ceiling proration off on inter-province transfer", root: "Tax Rule Config", owner: "CA Payroll Lead", status: "In Retest", date: "2026-11-30" },
+      { id: "DEF-03", uat: "UAT-20", wbs: "WBS-03 / RSK-09", mod: "Shared Mailbox", sev: "P3 - Medium", sum: "Outlook triage macro skips French-language Quebec inquiry tags", root: "Workflow Script", owner: "S. Mohanty", status: "Open", date: "2026-12-03" },
+      { id: "DEF-04", uat: "UAT-08", wbs: "WBS-04", mod: "US Gross-to-Net", sev: "P2 - High", sum: "401(k) age 50+ catch-up cap triggered one cycle early", root: "Benefit Config", owner: "Senior Associate", status: "Closed", date: "2026-11-21" },
+      { id: "DEF-05", uat: "UAT-07", wbs: "WBS-04", mod: "US Gross-to-Net", sev: "P1 - Blocker", sum: "FICA OASDI cap did not reset for rehired employee in same entity", root: "Tax Rule Config", owner: "Payroll Lead", status: "Closed", date: "2026-11-21" },
+      { id: "DEF-06", uat: "UAT-16", wbs: "WBS-06 / RSK-06", mod: "Bank & GL", sev: "P2 - High", sum: "NACHA ACH addenda record missing trailing space padding", root: "Bank File Format", owner: "ADP Tech Lead", status: "Closed", date: "2026-11-24" },
+      { id: "DEF-07", uat: "UAT-17", wbs: "WBS-06 / RSK-06", mod: "Bank & GL", sev: "P2 - High", sum: "CPA 005 EFT holiday calendar missed Ontario Civic Holiday offset", root: "Bank Calendar", owner: "CA Payroll Lead", status: "Closed", date: "2026-11-24" },
+      { id: "DEF-08", uat: "UAT-13", wbs: "WBS-04", mod: "Off-Cycle/Retro", sev: "P2 - High", sum: "Retro OT calc used base rate instead of FLSA weighted average", root: "Calc Engine", owner: "Senior Associate", status: "Closed", date: "2026-11-22" },
+      { id: "DEF-09", uat: "UAT-14", wbs: "WBS-04", mod: "Off-Cycle/Retro", sev: "P3 - Medium", sum: "Termination final pay applied secondary garnishment out of order", root: "Deduction Priority", owner: "Payroll Lead", status: "Closed", date: "2026-11-23" },
+      { id: "DEF-10", uat: "UAT-18", wbs: "WBS-06", mod: "Bank & GL", sev: "P3 - Medium", sum: "ADP-to-Finance GL export showed $0.02 rounding variance on USD/CAD", root: "Rounding Rule", owner: "Asst. PM / Lead", status: "Closed", date: "2026-11-25" },
+      { id: "DEF-11", uat: "UAT-01", wbs: "WBS-05", mod: "SAP SF-ADP Sync", sev: "P3 - Medium", sum: "SF time-off accrual batch delayed 2 hrs past IST shift handoff", root: "Batch Scheduler", owner: "SAP/ADP Lead", status: "Closed", date: "2026-11-19" },
+      { id: "DEF-12", uat: "UAT-12", wbs: "WBS-06", mod: "CA Statutory", sev: "P4 - Low", sum: "Bilingual EN/FR payslip PDF header wrapped awkwardly on Quebec slips", root: "Layout / UI", owner: "Junior Associate", status: "Closed", date: "2026-11-22" }
+    ];
+
+    let uatState = INITIAL_UAT.map(x => ({ ...x }));
+    let defState = INITIAL_DEFECTS.map(x => ({ ...x }));
+    let selectedSeverity = "ALL";
+    let activeModalDefId = null;
+    let barChart = null;
+    let lineChart = null;
+
+    const fmtUSD = n => "$" + Math.round(n).toLocaleString("en-US");
+    const ragClass = r => r === "GREEN" ? "rag-green" : r === "RED" ? "rag-red" : "rag-amber";
+    const statusClass = s => {
+      if (s === "PASS" || s === "Closed" || s === "MET") return "rag-green";
+      if (s === "FAIL" || s === "In Fix" || s === "NOT MET") return "rag-red";
+      if (s === "BLOCKED" || s === "In Retest") return "rag-amber";
+      return "rag-blue";
+    };
+
+    function renderRAGTab() {
+      const tbody = document.getElementById("rag-ws-tbody");
+      tbody.innerHTML = WORKSTREAMS.map((w, i) => {
+        const cpi = (w.ev / w.ac).toFixed(2);
+        const spi = (w.ev / w.pv).toFixed(2);
+        return `<tr class="${i % 2 === 1 ? 'bg-slate-50/70' : ''}">
+          <td class="py-1.5 px-2.5 font-medium">${w.id} ${w.name}</td>
+          <td class="py-1.5 px-2 text-right tabular-nums">${w.done}%</td>
+          <td class="py-1.5 px-2 text-right tabular-nums">${cpi}</td>
+          <td class="py-1.5 px-2 text-right tabular-nums">${spi}</td>
+          <td class="py-1.5 px-2 text-center"><span class="px-1.5 py-0.5 rounded font-bold text-[10px] ${ragClass(w.rag)}">${w.rag}</span></td>
+        </tr>`;
+      }).join("");
+
+      const passed = uatState.filter(x => x.status === "PASS").length;
+      const rate = ((passed / uatState.length) * 100).toFixed(1);
+      const openP1 = defState.filter(d => d.sev === "P1 - Blocker" && d.status !== "Closed").length;
+      const openP2 = defState.filter(d => d.sev === "P2 - High" && d.status !== "Closed").length;
+
+      document.getElementById("rag-uat-rate").textContent = `${rate}%`;
+      document.getElementById("rag-uat-sub").textContent = `${passed}/${uatState.length} (${openP1} P1)`;
+
+      const ready = openP1 === 0 && openP2 === 0 && passed / uatState.length >= 0.95;
+      const overallBadge = document.getElementById("rag-overall-badge");
+      const overallText = document.getElementById("rag-overall-text");
+      const qPill = document.getElementById("dim-quality-pill");
+      const qTxt = document.getElementById("dim-quality-txt");
+      const rPill = document.getElementById("dim-risk-pill");
+      const rTxt = document.getElementById("dim-risk-txt");
+
+      if (ready) {
+        overallBadge.className = "px-3.5 py-2 rounded-lg border-2 rag-green text-center";
+        overallText.textContent = "GREEN — GO-LIVE READY";
+        qPill.className = "p-2 rounded-md border rag-green"; qTxt.textContent = "GREEN";
+        rPill.className = "p-2 rounded-md border rag-green"; rTxt.textContent = "GREEN";
+      } else {
+        overallBadge.className = "px-3.5 py-2 rounded-lg border-2 rag-amber text-center";
+        overallText.textContent = "AMBER — HOLD GATE";
+        qPill.className = "p-2 rounded-md border rag-amber"; qTxt.textContent = "AMBER";
+        rPill.className = "p-2 rounded-md border rag-amber"; rTxt.textContent = "AMBER";
+      }
+    }
+
+    function renderBITab() {
+      const wsFilter = document.getElementById("slicer-ws").value;
+      const ragFilter = document.getElementById("slicer-rag").value;
+      const pLimit = parseInt(document.getElementById("slicer-period").value, 10);
+
+      const filtered = WORKSTREAMS.filter(w =>
+        (wsFilter === "ALL" || w.id === wsFilter) &&
+        (ragFilter === "ALL" || w.rag === ragFilter)
+      );
+
+      const sumBAC = filtered.reduce((a, b) => a + b.bac, 0);
+      const sumPV = filtered.reduce((a, b) => a + b.pv, 0);
+      const sumEV = filtered.reduce((a, b) => a + b.ev, 0);
+      const sumAC = filtered.reduce((a, b) => a + b.ac, 0);
+      const cpi = sumAC > 0 ? (sumEV / sumAC).toFixed(2) : "0.00";
+      const spi = sumPV > 0 ? (sumEV / sumPV).toFixed(2) : "0.00";
+      const cv = sumEV - sumAC;
+
+      document.getElementById("bi-kpi-bac").textContent = fmtUSD(sumBAC);
+      document.getElementById("bi-kpi-ev").textContent = fmtUSD(sumEV);
+      document.getElementById("bi-kpi-pv").textContent = `vs. PV ${fmtUSD(sumPV)}`;
+      document.getElementById("bi-kpi-ac").textContent = fmtUSD(sumAC);
+      document.getElementById("bi-kpi-cv").textContent = `CV: ${cv >= 0 ? "+" : "-"}${fmtUSD(Math.abs(cv))}`;
+      document.getElementById("bi-kpi-cpi").textContent = cpi;
+      document.getElementById("bi-kpi-spi").textContent = spi;
+
+      if (typeof Chart !== "undefined") {
+        const ctxBar = document.getElementById("chart-ws-bar").getContext("2d");
+        if (barChart) barChart.destroy();
+        barChart = new Chart(ctxBar, {
+          type: "bar",
+          data: {
+            labels: filtered.map(w => w.id),
+            datasets: [
+              { label: "Revised BAC", data: filtered.map(w => w.bac), backgroundColor: "#0F2942", borderRadius: 4 },
+              { label: "Earned Value (EV)", data: filtered.map(w => w.ev), backgroundColor: "#059669", borderRadius: 4 },
+              { label: "Actual Cost (AC)", data: filtered.map(w => w.ac), backgroundColor: "#D97706", borderRadius: 4 }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { position: "bottom" } },
+            scales: { y: { beginAtZero: true, ticks: { callback: v => "$" + (v / 1000) + "K" } } }
+          }
+        });
+
+        const pSlice = PERIODS.slice(0, pLimit);
+        const ctxLine = document.getElementById("chart-scurve").getContext("2d");
+        if (lineChart) lineChart.destroy();
+        lineChart = new Chart(ctxLine, {
+          type: "line",
+          data: {
+            labels: pSlice.map(x => x.p),
+            datasets: [
+              { label: "Planned Value (PV)", data: pSlice.map(x => x.pv), borderColor: "#0F2942", backgroundColor: "#0F2942", tension: 0.25, borderWidth: 2.5 },
+              { label: "Earned Value (EV)", data: pSlice.map(x => x.ev), borderColor: "#059669", backgroundColor: "#059669", tension: 0.25, borderWidth: 2.5 },
+              { label: "Actual Cost (AC)", data: pSlice.map(x => x.ac), borderColor: "#DC2626", backgroundColor: "#DC2626", borderDash: [5, 4], tension: 0.25, borderWidth: 2.5 }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { position: "bottom" } },
+            scales: { y: { beginAtZero: true, ticks: { callback: v => "$" + (v / 1000) + "K" } } }
+          }
+        });
+      }
+    }
+
+    function renderUATTab() {
+      const total = uatState.length;
+      const passed = uatState.filter(x => x.status === "PASS").length;
+      const executed = uatState.filter(x => x.status !== "BLOCKED").length;
+      const openP1 = defState.filter(d => d.sev === "P1 - Blocker" && d.status !== "Closed").length;
+      const openP2 = defState.filter(d => d.sev === "P2 - High" && d.status !== "Closed").length;
+      const passRate = (passed / total) * 100;
+      const execRate = (executed / total) * 100;
+
+      const gates = [
+        { name: "Test Coverage", target: "100%", actual: `${execRate.toFixed(0)}%`, met: execRate >= 100 },
+        { name: "UAT Pass Rate", target: ">= 95%", actual: `${passRate.toFixed(1)}%`, met: passRate >= 95 },
+        { name: "Open P1 Blockers", target: "0", actual: String(openP1), met: openP1 === 0 },
+        { name: "Open P2 High", target: "0", actual: String(openP2), met: openP2 === 0 },
+        { name: "Parallel Accuracy", target: ">= 99.5%", actual: "99.5%", met: true }
+      ];
+
+      document.getElementById("gate-cards").innerHTML = gates.map(g => `
+        <div class="p-3 rounded-lg border ${g.met ? 'rag-green' : 'rag-red'}">
+          <div class="text-[10px] font-bold uppercase tracking-wider opacity-80">${g.name}</div>
+          <div class="text-lg font-extrabold mt-0.5">${g.actual}</div>
+          <div class="flex items-center justify-between text-[10px] mt-1">
+            <span>Target: ${g.target}</span>
+            <span class="font-extrabold">${g.met ? 'MET' : 'NOT MET'}</span>
+          </div>
+        </div>
+      `).join("");
+
+      // SLA Matrix
+      document.getElementById("sla-tbody").innerHTML = SLA_TIERS.map(t => {
+        const openCnt = defState.filter(d => d.sev === t.sev && d.status !== "Closed").length;
+        const closedCnt = defState.filter(d => d.sev === t.sev && d.status === "Closed").length;
+        const activeRing = selectedSeverity === t.sev ? "ring-2 ring-inset ring-[#0F2942] bg-blue-50/50" : "hover:bg-slate-50";
+        return `<tr data-sev="${t.sev}" class="cursor-pointer transition ${activeRing}">
+          <td class="py-2 px-2.5"><span class="px-2 py-0.5 rounded font-bold text-[11px] ${t.badge}">${t.sev}</span></td>
+          <td class="py-2 px-2 text-center font-semibold">${t.pri}</td>
+          <td class="py-2 px-2.5">${t.impact}</td>
+          <td class="py-2 px-2 text-center">${t.resp}</td>
+          <td class="py-2 px-2 text-center">${t.res}</td>
+          <td class="py-2 px-2.5 font-medium">${t.rule}</td>
+          <td class="py-2 px-2 text-right font-bold tabular-nums">${openCnt}</td>
+          <td class="py-2 px-2 text-right tabular-nums">${closedCnt}</td>
+        </tr>`;
+      }).join("");
+
+      // Defect Register
+      const stFilter = document.getElementById("filter-def-status").value;
+      const filteredDefs = defState.filter(d => {
+        const matchSev = selectedSeverity === "ALL" || d.sev === selectedSeverity;
+        const matchSt = stFilter === "ALL" || (stFilter === "OPEN_ONLY" ? d.status !== "Closed" : d.status === "Closed");
+        return matchSev && matchSt;
+      });
+      document.getElementById("def-filter-label").textContent = selectedSeverity === "ALL" ? `(${filteredDefs.length} shown)` : `(Filtered: ${selectedSeverity} — ${filteredDefs.length} shown)`;
+
+      document.getElementById("def-tbody").innerHTML = filteredDefs.map((d, i) => `
+        <tr class="${i % 2 === 1 ? 'bg-slate-50/70' : ''} hover:bg-blue-50/40">
+          <td class="py-2 px-2 font-bold text-[#0F2942]">${d.id}</td>
+          <td class="py-2 px-2 text-center">${d.uat}</td>
+          <td class="py-2 px-2 text-center text-[11px]">${d.wbs}</td>
+          <td class="py-2 px-2 font-semibold">${d.sev}</td>
+          <td class="py-2 px-2">${d.sum}</td>
+          <td class="py-2 px-2">${d.owner}</td>
+          <td class="py-2 px-2 text-center"><span class="px-2 py-0.5 rounded font-bold text-[10px] ${statusClass(d.status)}">${d.status}</span></td>
+          <td class="py-2 px-2 text-center"><button type="button" data-def-id="${d.id}" class="btn-inspect-def px-2 py-1 rounded bg-slate-100 hover:bg-slate-200 text-[11px] font-semibold text-slate-700">Inspect</button></td>
+        </tr>
+      `).join("");
+
+      // UAT Register
+      const q = document.getElementById("uat-search").value.trim().toLowerCase();
+      const regF = document.getElementById("filter-uat-region").value;
+      const stF = document.getElementById("filter-uat-status").value;
+      const filteredUat = uatState.filter(u =>
+        (regF === "ALL" || u.reg === regF) &&
+        (stF === "ALL" || u.status === stF) &&
+        (!q || u.id.toLowerCase().includes(q) || u.scen.toLowerCase().includes(q) || u.mod.toLowerCase().includes(q))
+      );
+
+      document.getElementById("uat-tbody").innerHTML = filteredUat.map((u, i) => `
+        <tr class="${i % 2 === 1 ? 'bg-slate-50/70' : ''}">
+          <td class="py-2 px-2 font-bold text-[#0F2942]">${u.id}</td>
+          <td class="py-2 px-2">${u.mod}</td>
+          <td class="py-2 px-2 text-center">${u.reg}</td>
+          <td class="py-2 px-2">${u.scen}</td>
+          <td class="py-2 px-2 text-slate-600">${u.actual}</td>
+          <td class="py-2 px-2 text-center"><span class="px-2 py-0.5 rounded font-bold text-[10px] ${statusClass(u.status)}">${u.status}</span></td>
+          <td class="py-2 px-2 text-center font-medium">${u.def}</td>
+        </tr>
+      `).join("");
+    }
+
+    function switchTab(tab) {
+      ["rag", "bi", "uat"].forEach(k => {
+        document.getElementById(`view-${k}`).classList.toggle("hidden", k !== tab);
+        const btn = document.getElementById(`tab-${k}`);
+        btn.classList.toggle("active", k === tab);
+        btn.classList.toggle("text-slate-200", k !== tab);
+      });
+      if (tab === "bi") renderBITab();
+      if (tab === "uat") renderUATTab();
+      if (tab === "rag") renderRAGTab();
+    }
+
+    function openDefectModal(defId) {
+      const d = defState.find(x => x.id === defId);
+      if (!d) return;
+      activeModalDefId = defId;
+      document.getElementById("modal-title").textContent = `${d.id} — ${d.sev} (${d.status})`;
+      document.getElementById("modal-body").innerHTML = `
+        <div class="grid grid-cols-2 gap-2 bg-slate-50 p-3 rounded-lg border border-slate-200">
+          <div><span class="text-slate-500">Linked UAT:</span> <strong>${d.uat}</strong></div>
+          <div><span class="text-slate-500">WBS / RAID:</span> <strong>${d.wbs}</strong></div>
+          <div><span class="text-slate-500">Module:</span> <strong>${d.mod}</strong></div>
+          <div><span class="text-slate-500">Owner:</span> <strong>${d.owner}</strong></div>
+          <div><span class="text-slate-500">Root Cause:</span> <strong>${d.root}</strong></div>
+          <div><span class="text-slate-500">Target / Closed:</span> <strong>${d.date}</strong></div>
+        </div>
+        <div><div class="font-bold text-slate-800 mb-1">Summary</div><p>${d.sum}</p></div>
+      `;
+      document.getElementById("defect-modal").classList.remove("hidden");
+    }
+
+    // Event Wiring
+    document.getElementById("tab-rag").addEventListener("click", () => switchTab("rag"));
+    document.getElementById("tab-bi").addEventListener("click", () => switchTab("bi"));
+    document.getElementById("tab-uat").addEventListener("click", () => switchTab("uat"));
+    document.getElementById("btn-print-rag").addEventListener("click", () => window.print());
+
+    ["slicer-ws", "slicer-rag", "slicer-period"].forEach(id =>
+      document.getElementById(id).addEventListener("change", renderBITab)
+    );
+    document.getElementById("btn-reset-slicers").addEventListener("click", () => {
+      document.getElementById("slicer-ws").value = "ALL";
+      document.getElementById("slicer-rag").value = "ALL";
+      document.getElementById("slicer-period").value = "6";
+      renderBITab();
+    });
+
+    document.getElementById("btn-mode-pbi").addEventListener("click", () => {
+      document.body.classList.remove("excel-mode");
+      document.getElementById("btn-mode-pbi").className = "px-3 py-1.5 text-xs font-semibold rounded-md bg-amber-500 text-slate-950 shadow-sm";
+      document.getElementById("btn-mode-xls").className = "px-3 py-1.5 text-xs font-semibold rounded-md bg-slate-100 text-slate-700 hover:bg-slate-200";
+    });
+    document.getElementById("btn-mode-xls").addEventListener("click", () => {
+      document.body.classList.add("excel-mode");
+      document.getElementById("btn-mode-xls").className = "px-3 py-1.5 text-xs font-semibold rounded-md bg-emerald-700 text-white shadow-sm";
+      document.getElementById("btn-mode-pbi").className = "px-3 py-1.5 text-xs font-semibold rounded-md bg-slate-100 text-slate-700 hover:bg-slate-200";
+    });
+
+    document.getElementById("btn-toggle-dax").addEventListener("click", () => {
+      const p = document.getElementById("dax-panel");
+      const hidden = p.classList.toggle("hidden");
+      document.getElementById("btn-toggle-dax").textContent = hidden ? "Show DAX Blueprint" : "Hide DAX Blueprint";
+    });
+
+    document.getElementById("btn-sim-resolve").addEventListener("click", () => {
+      defState = defState.map(d => (d.id === "DEF-01" || d.id === "DEF-02") ? { ...d, status: "Closed" } : d);
+      uatState = uatState.map(u => (u.id === "UAT-03" || u.id === "UAT-11" || u.id === "UAT-19") ? { ...u, status: "PASS", actual: "Retest passed after hotfix" } : u);
+      renderUATTab();
+      renderRAGTab();
+    });
+    document.getElementById("btn-sim-reset").addEventListener("click", () => {
+      defState = INITIAL_DEFECTS.map(x => ({ ...x }));
+      uatState = INITIAL_UAT.map(x => ({ ...x }));
+      selectedSeverity = "ALL";
+      renderUATTab();
+      renderRAGTab();
+    });
+
+    document.getElementById("btn-clear-sev").addEventListener("click", () => {
+      selectedSeverity = "ALL";
+      renderUATTab();
+    });
+    document.getElementById("sla-tbody").addEventListener("click", e => {
+      const row = e.target.closest("tr[data-sev]");
+      if (!row) return;
+      selectedSeverity = selectedSeverity === row.dataset.sev ? "ALL" : row.dataset.sev;
+      renderUATTab();
+    });
+    document.getElementById("def-tbody").addEventListener("click", e => {
+      const btn = e.target.closest(".btn-inspect-def");
+      if (btn) openDefectModal(btn.dataset.defId);
+    });
+
+    ["filter-def-status", "filter-uat-region", "filter-uat-status"].forEach(id =>
+      document.getElementById(id).addEventListener("change", renderUATTab)
+    );
+    document.getElementById("uat-search").addEventListener("input", renderUATTab);
+
+    const closeModal = () => document.getElementById("defect-modal").classList.add("hidden");
+    document.getElementById("btn-close-modal").addEventListener("click", closeModal);
+    document.getElementById("btn-close-modal-2").addEventListener("click", closeModal);
+    document.getElementById("btn-toggle-def-status").addEventListener("click", () => {
+      if (!activeModalDefId) return;
+      defState = defState.map(d => d.id === activeModalDefId ? { ...d, status: d.status === "Closed" ? "In Fix" : "Closed" } : d);
+      renderUATTab();
+      renderRAGTab();
+      openDefectModal(activeModalDefId);
+    });
+
+    // Initial render
+    renderRAGTab();
+  </script>
+</body>
+</html>
