@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cross-Border Payroll Migration & Cutover RAID Log — Shubham Mohanty PM Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'] },
+          colors: {
+            oxford: { 950: '#090E1A', 900: '#0F172A', 800: '#1E293B', 700: '#334155' },
+            ivory: { 50: '#FAF9F6', 100: '#F8FAFC', 200: '#F1F5F9' },
+            cobalt: { 500: '#3B82F6', 600: '#2563EB', 700: '#1D4ED8' }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html, body { font-family: 'Inter', system-ui, -apple-system, sans-serif; background-color: #F8FAFC; color: #0F172A; }
+    .heatmap-cell { transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease; }
+    .heatmap-cell:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12); z-index: 5; }
+    .heatmap-cell.active-cell { outline: 3px solid #0F172A; outline-offset: -2px; box-shadow: 0 6px 16px rgba(15, 23, 42, 0.22); }
+    .drawer-backdrop { transition: opacity 0.2s ease; }
+    .drawer-panel { transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #FFFFFF !important; }
+      .print-break-inside-avoid { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-ivory-100 text-oxford-900 antialiased">
+
+  <!-- Top Executive Portfolio Header -->
+  <header class="bg-oxford-900 text-white border-b border-oxford-700/80 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2 text-xs font-semibold tracking-wide uppercase mb-1">
+            <span class="px-2 py-0.5 rounded bg-cobalt-600/30 text-blue-200 border border-blue-400/30">Portfolio 1 · PM Governance</span>
+            <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-200 border border-emerald-400/30">Bureau Veritas North America</span>
+            <span class="text-slate-400 hidden sm:inline">•</span>
+            <span class="text-slate-300">Shubham Mohanty</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white truncate">
+            Cross-Border Payroll Migration &amp; Cutover RAID Log
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-300 mt-0.5">
+            SAP SuccessFactors → ADP Global Payroll · 19 NA Entities (16 US / 3 CA · 9,000+ Staff) · 9-Hr Live EST/IST Sync (6:30 PM–3:30 AM IST)
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 no-print shrink-0">
+          <button id="btn-export-csv" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-oxford-800 hover:bg-oxford-700 text-slate-100 border border-slate-600 transition">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span>Export CSV</span>
+          </button>
+          <button id="btn-print" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-cobalt-600 hover:bg-cobalt-500 text-white shadow-sm transition">
+            <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+            <span>Print / PDF</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- Cross-Project Integration Banner -->
+    <section class="bg-white rounded-xl border border-slate-200 px-4 py-3 shadow-xs flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      <div class="flex items-start sm:items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-blue-50 text-cobalt-600 flex items-center justify-center shrink-0 border border-blue-100">
+          <i data-lucide="link-2" class="w-4 h-4"></i>
+        </div>
+        <div class="text-xs sm:text-sm">
+          <span class="font-bold text-oxford-900">Synchronized Portfolio Governance:</span>
+          <span class="text-slate-600">Directly mapped to the <strong class="text-oxford-800">60-Task Master Schedule</strong> (<code class="px-1 py-0.5 bg-slate-100 rounded text-xs">P1_BV_Payroll_AgileHybrid</code>, 20 BV tasks, 14 critical path) and <strong class="text-oxford-800">Automated EVM &amp; Budget Tracker</strong> (<code class="px-1 py-0.5 bg-slate-100 rounded text-xs">$319,500</code> Revised BAC · <code class="px-1 py-0.5 bg-slate-100 rounded text-xs">10%</code> PM Contingency Reserve = <code class="px-1 py-0.5 bg-slate-100 rounded text-xs">$31,950</code>).</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-red-50 text-red-700 border border-red-200">
+          <span class="w-2 h-2 rounded-full bg-red-600"></span>
+          WBS-05 RED · Schema Remediation
+        </span>
+      </div>
+    </section>
+
+    <!-- Executive KPI Strip -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+      <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-xs">
+        <div class="flex items-center justify-between text-xs font-semibold text-slate-500 uppercase tracking-wider">
+          <span>Total RAID Items</span>
+          <i data-lucide="layers" class="w-4 h-4 text-cobalt-600"></i>
+        </div>
+        <div class="mt-2 flex items-baseline gap-2">
+          <span class="text-2xl font-extrabold text-oxford-900">27</span>
+          <span class="text-xs font-medium text-slate-500">Governed Records</span>
+        </div>
+        <div class="mt-2 flex flex-wrap gap-1.5 text-[11px] font-semibold">
+          <span class="px-1.5 py-0.5 rounded bg-red-50 text-red-700">10 Risks</span>
+          <span class="px-1.5 py-0.5 rounded bg-blue-50 text-blue-700">6 Assump.</span>
+          <span class="px-1.5 py-0.5 rounded bg-amber-50 text-amber-700">5 Issues</span>
+          <span class="px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700">6 Deps</span>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-xs">
+        <div class="flex items-center justify-between text-xs font-semibold text-slate-500 uppercase tracking-wider">
+          <span id="kpi-exposure-label">Critical / High Risks</span>
+          <i data-lucide="shield-alert" class="w-4 h-4 text-red-600"></i>
+        </div>
+        <div class="mt-2 flex items-baseline gap-2">
+          <span id="kpi-exposure-count" class="text-2xl font-extrabold text-red-600">9 / 10</span>
+          <span id="kpi-exposure-sub" class="text-xs font-semibold text-slate-500">Inherent</span>
+        </div>
+        <p id="kpi-exposure-note" class="mt-2 text-xs text-slate-600">6 Critical · 3 High · 1 Medium pre-mitigation</p>
+      </div>
+
+      <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-xs">
+        <div class="flex items-center justify-between text-xs font-semibold text-slate-500 uppercase tracking-wider">
+          <span>Contingency Reserve</span>
+          <i data-lucide="wallet" class="w-4 h-4 text-emerald-600"></i>
+        </div>
+        <div class="mt-2 flex items-baseline gap-2">
+          <span class="text-2xl font-extrabold text-oxford-900">$31,950</span>
+          <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded">10% BAC</span>
+        </div>
+        <p id="kpi-emv-note" class="mt-2 text-xs text-slate-600">100% allocated · Inherent EMV $39,350</p>
+      </div>
+
+      <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-xs">
+        <div class="flex items-center justify-between text-xs font-semibold text-slate-500 uppercase tracking-wider">
+          <span>Critical Path Links</span>
+          <i data-lucide="git-branch" class="w-4 h-4 text-amber-600"></i>
+        </div>
+        <div class="mt-2 flex items-baseline gap-2">
+          <span class="text-2xl font-extrabold text-oxford-900">6 / 10</span>
+          <span class="text-xs font-semibold text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded">Float = 0d</span>
+        </div>
+        <p class="mt-2 text-xs text-slate-600">Tied to Wed ADP Lock &amp; Thu ACH/EFT Wire</p>
+      </div>
+
+      <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-xs">
+        <div class="flex items-center justify-between text-xs font-semibold text-slate-500 uppercase tracking-wider">
+          <span>Live EVM Health</span>
+          <i data-lucide="activity" class="w-4 h-4 text-cobalt-600"></i>
+        </div>
+        <div class="mt-2 flex items-baseline gap-2">
+          <span class="text-xl font-extrabold text-oxford-900">CPI 0.99</span>
+          <span class="text-sm font-bold text-amber-600">SPI 0.96</span>
+        </div>
+        <p class="mt-2 text-xs text-slate-600">EAC $323,282 · VAC -$3,782 · TCPI 1.05</p>
+      </div>
+    </section>
+
+    <!-- Analytics Row: 5x5 Clickable Risk Heatmap + Reserve vs EMV Chart -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 print-break-inside-avoid">
+
+      <!-- 5x5 Risk Heatmap -->
+      <div class="lg:col-span-7 bg-white rounded-xl border border-slate-200 p-5 shadow-xs flex flex-col">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-base font-bold text-oxford-900 flex items-center gap-2">
+              <i data-lucide="grid-3x3" class="w-4 h-4 text-cobalt-600"></i>
+              Interactive 5×5 Probability × Impact Risk Heatmap
+            </h2>
+            <p class="text-xs text-slate-500 mt-0.5">Click any cell to filter the Risks table, or click a Risk ID pill to inspect its contingency plan.</p>
+          </div>
+          <div class="inline-flex rounded-lg bg-slate-100 p-1 border border-slate-200 self-start sm:self-auto no-print">
+            <button id="mode-inherent" type="button" class="px-2.5 py-1 rounded-md text-xs font-semibold bg-oxford-900 text-white shadow-xs transition">
+              Inherent
+            </button>
+            <button id="mode-residual" type="button" class="px-2.5 py-1 rounded-md text-xs font-semibold text-slate-600 hover:text-oxford-900 transition">
+              Residual
+            </button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <div class="min-w-[460px]">
+            <div class="flex">
+              <!-- Y-Axis Label -->
+              <div class="w-7 flex items-center justify-center shrink-0">
+                <span class="-rotate-90 whitespace-nowrap text-[11px] font-bold uppercase tracking-wider text-slate-500">Probability</span>
+              </div>
+              <!-- Grid Container -->
+              <div class="flex-1">
+                <div id="heatmap-grid" class="grid grid-cols-[72px_repeat(5,minmax(0,1fr))] gap-1.5">
+                  <!-- Populated dynamically -->
+                </div>
+                <!-- X-Axis Labels -->
+                <div class="grid grid-cols-[72px_repeat(5,minmax(0,1fr))] gap-1.5 mt-1.5 text-center text-[11px] font-semibold text-slate-600">
+                  <div></div>
+                  <div>1 · Minimal</div>
+                  <div>2 · Minor</div>
+                  <div>3 · Moderate</div>
+                  <div>4 · Major</div>
+                  <div>5 · Severe</div>
+                </div>
+                <div class="text-center text-[11px] font-bold uppercase tracking-wider text-slate-500 mt-1 pl-[72px]">Impact Severity</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Heatmap Legend & Active Cell Indicator -->
+        <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-red-100 border border-red-300"></span>Critical (15–25)</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-orange-100 border border-orange-300"></span>High (10–14)</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-100 border border-amber-300"></span>Medium (5–9)</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-100 border border-emerald-300"></span>Low (1–4)</span>
+          </div>
+          <div id="active-matrix-badge" class="hidden items-center gap-1.5 px-2.5 py-1 rounded-full bg-oxford-900 text-white text-xs font-semibold">
+            <span id="active-matrix-text"></span>
+            <button id="btn-clear-matrix" type="button" class="hover:text-amber-300 ml-1" title="Clear matrix filter">✕</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- EVM Contingency Reserve vs EMV Chart -->
+      <div class="lg:col-span-5 bg-white rounded-xl border border-slate-200 p-5 shadow-xs flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <h2 class="text-base font-bold text-oxford-900 flex items-center gap-2">
+              <i data-lucide="bar-chart-3" class="w-4 h-4 text-cobalt-600"></i>
+              EVM Reserve vs. Risk EMV ($)
+            </h2>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-600">USD Baseline</span>
+          </div>
+          <p class="text-xs text-slate-500 mb-4">Compares PM Contingency Reserve ($31,950) against Inherent &amp; Post-Mitigation Residual EMV by domain.</p>
+          <div class="relative h-72">
+            <canvas id="reserveChart"></canvas>
+          </div>
+        </div>
+        <div class="mt-4 pt-3 border-t border-slate-100 grid grid-cols-3 gap-2 text-center">
+          <div class="bg-slate-50 rounded-lg p-2 border border-slate-100">
+            <div class="text-[10px] font-semibold uppercase text-slate-500">Revised BAC</div>
+            <div class="text-sm font-extrabold text-oxford-900">$319,500</div>
+          </div>
+          <div class="bg-emerald-50 rounded-lg p-2 border border-emerald-100">
+            <div class="text-[10px] font-semibold uppercase text-emerald-700">Mgmt Reserve (5%)</div>
+            <div class="text-sm font-extrabold text-emerald-800">$15,975</div>
+          </div>
+          <div class="bg-blue-50 rounded-lg p-2 border border-blue-100">
+            <div class="text-[10px] font-semibold uppercase text-cobalt-700">Total Funding</div>
+            <div class="text-sm font-extrabold text-cobalt-700">$367,425</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4-Tab RAID Register Section -->
+    <section class="bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
+      <!-- Tabs & Filter Toolbar -->
+      <div class="border-b border-slate-200 px-4 sm:px-6 pt-4 pb-3 space-y-3">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          <!-- RAID Tabs -->
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 md:pb-0" role="tablist">
+            <button data-tab="risks" type="button" class="raid-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap transition bg-oxford-900 text-white">
+              Risks <span id="tab-count-risks" class="ml-1 px-1.5 py-0.5 rounded-full text-[11px] bg-white/20">10</span>
+            </button>
+            <button data-tab="assumptions" type="button" class="raid-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition text-slate-600 hover:bg-slate-100">
+              Assumptions <span id="tab-count-assumptions" class="ml-1 px-1.5 py-0.5 rounded-full text-[11px] bg-slate-200 text-slate-700">6</span>
+            </button>
+            <button data-tab="issues" type="button" class="raid-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition text-slate-600 hover:bg-slate-100">
+              Issues <span id="tab-count-issues" class="ml-1 px-1.5 py-0.5 rounded-full text-[11px] bg-slate-200 text-slate-700">5</span>
+            </button>
+            <button data-tab="dependencies" type="button" class="raid-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition text-slate-600 hover:bg-slate-100">
+              Dependencies <span id="tab-count-dependencies" class="ml-1 px-1.5 py-0.5 rounded-full text-[11px] bg-slate-200 text-slate-700">6</span>
+            </button>
+          </div>
+
+          <!-- Search & Reset -->
+          <div class="flex flex-wrap items-center gap-2 no-print">
+            <div class="relative flex-1 sm:flex-initial">
+              <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+              <input id="search-input" type="text" placeholder="Search ID, owner, WBS, trigger..." class="w-full sm:w-60 pl-8 pr-3 py-1.5 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-cobalt-500 focus:border-cobalt-500 bg-slate-50" />
+            </div>
+            <button id="btn-reset-filters" type="button" class="px-2.5 py-1.5 text-xs font-semibold text-slate-600 hover:text-oxford-900 hover:bg-slate-100 rounded-lg border border-slate-200 transition">
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <!-- Risk-Specific Filter Bar -->
+        <div id="risk-filters-bar" class="flex flex-wrap items-center justify-between gap-2 pt-1 no-print">
+          <div class="flex flex-wrap items-center gap-2">
+            <label for="category-filter" class="text-xs font-semibold text-slate-500">Domain:</label>
+            <select id="category-filter" class="text-xs font-medium border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white text-oxford-900 focus:outline-none focus:ring-2 focus:ring-cobalt-500">
+              <option value="all">All Domains (10)</option>
+              <option value="Cross-Border Compliance">Cross-Border Compliance (4)</option>
+              <option value="Data Migration">Data Migration (3)</option>
+              <option value="Cutover & Operations">Cutover &amp; Operations (3)</option>
+            </select>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-xs font-semibold text-slate-500 mr-1">Severity:</span>
+            <button data-sev="all" type="button" class="sev-pill px-2.5 py-1 rounded-full text-xs font-semibold bg-oxford-900 text-white">All</button>
+            <button data-sev="Critical" type="button" class="sev-pill px-2.5 py-1 rounded-full text-xs font-semibold bg-red-50 text-red-700 hover:bg-red-100">Critical</button>
+            <button data-sev="High" type="button" class="sev-pill px-2.5 py-1 rounded-full text-xs font-semibold bg-orange-50 text-orange-700 hover:bg-orange-100">High</button>
+            <button data-sev="Medium" type="button" class="sev-pill px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 hover:bg-amber-100">Medium</button>
+            <button data-sev="Low" type="button" class="sev-pill px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 hover:bg-emerald-100">Low</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dynamic Table Container -->
+      <div class="overflow-x-auto">
+        <div id="raid-table-container"></div>
+      </div>
+    </section>
+
+    <!-- Governance Reference Footer -->
+    <footer class="bg-white rounded-xl border border-slate-200 p-4 text-xs text-slate-600 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div>
+        <strong class="text-oxford-900">Regulatory &amp; Compliance Sources Referenced:</strong>
+        <a href="https://www.rippling.com/en-CA/blog/cross-border-payroll-and-compliance" target="_blank" rel="noopener noreferrer" class="text-cobalt-600 hover:underline ml-1">US–Canada Payroll &amp; Nexus</a> ·
+        <a href="https://www.pivotalsolutions.com/payroll-tax-compliance-when-hiring-in-canada-from-the-us/" target="_blank" rel="noopener noreferrer" class="text-cobalt-600 hover:underline">CRA CPP/QPP/EI &amp; Remittance</a> ·
+        <a href="https://www.wrapbook.com/blog/managing-cross-border-payroll-for-us-workers-in-canada" target="_blank" rel="noopener noreferrer" class="text-cobalt-600 hover:underline">PD7A / TD1 / Treaty Relief</a> ·
+        <a href="https://www.priv.gc.ca/en/privacy-topics/airports-and-borders/gl_dab_090127/" target="_blank" rel="noopener noreferrer" class="text-cobalt-600 hover:underline">OPC PIPEDA Transborder</a> ·
+        <a href="https://valdra.ai/blog/cross-border-data-transfers-law-25" target="_blank" rel="noopener noreferrer" class="text-cobalt-600 hover:underline">Quebec Law 25 PIA</a>
+      </div>
+      <div class="text-slate-500 shrink-0">
+        Shubham Mohanty · PM Career Portfolio (Project #9)
+      </div>
+    </footer>
+  </main>
+
+  <!-- Slide-Over Risk Detail & Contingency Drawer -->
+  <div id="drawer-overlay" class="fixed inset-0 z-50 hidden">
+    <div id="drawer-backdrop" class="drawer-backdrop fixed inset-0 bg-oxford-950/50 backdrop-blur-[1px] opacity-0"></div>
+    <aside id="drawer-panel" class="drawer-panel fixed top-0 right-0 h-full w-full max-w-2xl bg-white shadow-2xl border-l border-slate-200 translate-x-full flex flex-col">
+      <!-- Drawer Header -->
+      <div class="px-6 py-4 bg-oxford-900 text-white flex items-start justify-between gap-4 shrink-0">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span id="drawer-id" class="px-2 py-0.5 rounded bg-cobalt-600 text-white text-xs font-extrabold">RSK-01</span>
+            <span id="drawer-category" class="px-2 py-0.5 rounded bg-slate-700 text-slate-200 text-xs font-semibold">Category</span>
+            <span id="drawer-status" class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-200 border border-amber-400/30 text-xs font-semibold">Active</span>
+          </div>
+          <h3 id="drawer-title" class="text-lg font-bold leading-snug text-white">Risk Title</h3>
+        </div>
+        <button id="btn-close-drawer" type="button" class="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-oxford-800 transition shrink-0" aria-label="Close drawer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Drawer Scrollable Body -->
+      <div id="drawer-body" class="flex-1 overflow-y-auto p-6 space-y-5 text-sm">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Drawer Footer Navigation -->
+      <div class="px-6 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between shrink-0">
+        <button id="btn-prev-risk" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-oxford-800 bg-white border border-slate-300 hover:bg-slate-100 transition">
+          <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i> Previous Risk
+        </button>
+        <span id="drawer-counter" class="text-xs font-semibold text-slate-500">1 of 10</span>
+        <button id="btn-next-risk" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-oxford-800 bg-white border border-slate-300 hover:bg-slate-100 transition">
+          Next Risk <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 px-4 py-2.5 rounded-xl bg-oxford-900 text-white text-xs font-semibold shadow-lg border border-slate-700">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toast-msg">Exported successfully</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // GROUNDED DATA MODEL — BUREAU VERITAS NA PAYROLL MIGRATION & CUTOVER RAID
+    // =========================================================================
+    const RISKS = [
+      {
+        id: 'RSK-01',
+        title: 'CRA Accelerated Remittance & PD7A / QPP Split Misalignment',
+        category: 'Cross-Border Compliance',
+        status: 'Mitigating',
+        owner: 'Canada Dedicated Payroll Lead',
+        region: 'Canada (3 Entities · $2M+ CAD)',
+        inherentP: 4, inherentI: 5,
+        residualP: 2, residualI: 4,
+        probPct: 0.65, resProbPct: 0.20,
+        costImpact: 12000,
+        reserveAlloc: 5500,
+        scheduleTask: 'BV-16',
+        scheduleFloat: '0d (Critical Path)',
+        wbsId: 'WBS-09',
+        wbsHealth: 'Green',
+        regulatoryBasis: 'Canada Revenue Agency (CRA) accelerated remitters must remit CPP, EI, and federal/provincial income tax within 3 or 10 days of payroll via PD7A; Quebec requires parallel QPP and Revenu Québec remittances. Late remittances incur compounding daily interest and director liability.',
+        sourceTitle: 'Pivotal Solutions — Canada Payroll & CRA Remittance Compliance',
+        sourceUrl: 'https://www.pivotalsolutions.com/payroll-tax-compliance-when-hiring-in-canada-from-the-us/',
+        trigger: 'Variance > $0.01 between ADP statutory remittance preview and CRA PD7A / QPP summary at T-48h before Wednesday ADP submission lock.',
+        mitigationPlan: 'Run dual-jurisdiction statutory tax table validation (Federal CRA + Quebec QPP) in ADP sandbox 5 business days before cutover; enforce mandatory two-person sign-off (Canada Lead + Offshore Assistant Manager) on PD7A/QPP split journals.',
+        contingencyPlan: 'Freeze automated CRA/Revenu Québec filing feed, initiate manual Treasury direct wire via Corporate Banking Portal before the 3-day accelerated remittance deadline, and log a corrective PD7A adjustment prior to next bi-weekly cycle.',
+        escalationPath: 'Canada Payroll Lead → Onshore Payroll Director → North America Tax Counsel (within 4 hours).',
+        checklist: [
+          { id: 'c1', text: 'Verify CRA accelerated remitter threshold & 3-day cutoff calendar in ADP', done: true },
+          { id: 'c2', text: 'Reconcile Quebec QPP vs. Federal CPP employee deduction codes across 3 CA entities', done: true },
+          { id: 'c3', text: 'Pre-authorize manual Treasury backup wire template with Finance', done: false }
+        ]
+      },
+      {
+        id: 'RSK-02',
+        title: 'PIPEDA & Quebec Law 25 Cross-Border PII Transfer Non-Compliance (CA/US → India)',
+        category: 'Cross-Border Compliance',
+        status: 'Active',
+        owner: 'Onshore Payroll Director & Legal Privacy',
+        region: 'Canada / US → India (EST/IST)',
+        inherentP: 3, inherentI: 5,
+        residualP: 1, residualI: 4,
+        probPct: 0.45, resProbPct: 0.10,
+        costImpact: 15000,
+        reserveAlloc: 4000,
+        scheduleTask: 'BV-04',
+        scheduleFloat: '0d (Critical Path)',
+        wbsId: 'WBS-01',
+        wbsHealth: 'Green',
+        regulatoryBasis: 'PIPEDA Schedule 1 (Principle 4.1.3) mandates comparable contractual and technical protection for Canadian PII transferred offshore; Quebec Law 25 requires a documented Privacy Impact Assessment (PIA) and written data-protection agreement before transferring Quebec employee PII outside Quebec.',
+        sourceTitle: 'OPC PIPEDA Transborder Guidelines & Quebec Law 25 Transfer Rules',
+        sourceUrl: 'https://www.priv.gc.ca/en/privacy-topics/airports-and-borders/gl_dab_090127/',
+        trigger: 'Quebec Law 25 PIA unsigned or unmasked SIN/SSN/banking CSV detected in Outlook/Teams shared mailbox during pre-cutover security audit.',
+        mitigationPlan: 'Enforce VDI-only access with disabled local downloads for the 8-person Noida squad, execute signed PIPEDA/Law 25 Data Processing Addendum (DPA), and replace email attachments with encrypted SAP SF/ADP role-based queues.',
+        contingencyPlan: 'Immediately restrict Quebec/Canada PII views to onshore Canadian/US admins via RBAC toggle, quarantine any unencrypted shared-mailbox ticket under IT SecOps breach protocol, and run temporary onshore processing until PIA sign-off clears.',
+        escalationPath: 'Assistant Payroll Manager → Data Privacy Officer (DPO) & Onshore Payroll Director (within 2 hours).',
+        checklist: [
+          { id: 'c1', text: 'Complete & date Quebec Law 25 Privacy Impact Assessment (PIA)', done: false },
+          { id: 'c2', text: 'Validate end-to-end TLS encryption & VDI clipboard lock for Noida squad', done: true },
+          { id: 'c3', text: 'Audit shared mailbox rules to block unencrypted SIN/SSN attachments', done: true }
+        ]
+      },
+      {
+        id: 'RSK-03',
+        title: 'US Multi-State Tax Nexus & Provincial Overtime Rule Drift',
+        category: 'Cross-Border Compliance',
+        status: 'Mitigating',
+        owner: 'US Tax & Compliance Specialist',
+        region: '16 US Entities & 3 CA Entities',
+        inherentP: 4, inherentI: 4,
+        residualP: 2, residualI: 3,
+        probPct: 0.60, resProbPct: 0.20,
+        costImpact: 8500,
+        reserveAlloc: 3800,
+        scheduleTask: 'BV-09',
+        scheduleFloat: '1d Float',
+        wbsId: 'WBS-04',
+        wbsHealth: 'Amber',
+        regulatoryBasis: 'Relocating even one remote US employee into a new state establishes state tax & SUI nexus requiring immediate registration and withholding; Canadian employment standards vary by province (daily vs. weekly overtime thresholds and minimum wages).',
+        sourceTitle: 'Rippling — US–Canada Cross-Border Payroll & State Nexus Guide',
+        sourceUrl: 'https://www.rippling.com/en-CA/blog/cross-border-payroll-and-compliance',
+        trigger: '> 2% of active employee work-location codes in SAP SuccessFactors mismatch registered ADP state/provincial tax IDs during mock load.',
+        mitigationPlan: 'Run automated geocoding audit comparing SAP SF home/work addresses against registered ADP state SUI/SIT and provincial WCB accounts; lock overtime calculation rules per province in ADP before parallel run.',
+        contingencyPlan: 'Flag unregistered state/provincial records into an exception hold queue, file expedited state tax registration via ADP Tax Filing Service, and process manual retro-tax true-up in the subsequent bi-weekly cycle with employee notice.',
+        escalationPath: 'US Tax Specialist → Onshore Payroll Director → External Tax Advisor (within 12 hours).',
+        checklist: [
+          { id: 'c1', text: 'Audit 6,000+ US employee work locations against active SUI/SIT nexus IDs', done: true },
+          { id: 'c2', text: 'Verify daily vs. weekly overtime rules across all Canadian provinces', done: true },
+          { id: 'c3', text: 'Confirm ADP automated state registration workflow for remote hires', done: false }
+        ]
+      },
+      {
+        id: 'RSK-04',
+        title: 'Canada–US Tax Treaty & Inter-Entity Transfer Double-Withholding',
+        category: 'Cross-Border Compliance',
+        status: 'Monitoring',
+        owner: 'Senior Payroll Specialist (Shubham Mohanty)',
+        region: 'US ↔ Canada Transfers',
+        inherentP: 3, inherentI: 4,
+        residualP: 1, residualI: 3,
+        probPct: 0.40, resProbPct: 0.15,
+        costImpact: 6000,
+        reserveAlloc: 2400,
+        scheduleTask: 'BV-14',
+        scheduleFloat: '1d Float',
+        wbsId: 'WBS-09',
+        wbsHealth: 'Green',
+        regulatoryBasis: 'Cross-border transfers between US and Canadian entities require clean termination in source payroll, onboarding in target payroll, valid TD1/W-8BEN or CRA Regulation 102 waivers (filed 30 days prior), and aligned W-2/T4 year-end reporting under the Canada–US Tax Treaty.',
+        sourceTitle: 'Wrapbook — Managing Cross-Border Payroll, Treaty Relief & TD1/T4',
+        sourceUrl: 'https://www.wrapbook.com/blog/managing-cross-border-payroll-for-us-workers-in-canada',
+        trigger: 'Any employee ID appearing as Active simultaneously in both US and Canadian ADP pay groups during weekly delta sync.',
+        mitigationPlan: 'Deploy a mandatory cross-entity transfer checklist in Jira/Confluence verifying source-group termination date, treaty waiver status, and target-group effective date before Monday payroll intake closes.',
+        contingencyPlan: 'Void duplicate paycheck prior to Wednesday ADP lock; if post-lock, issue off-cycle tax adjustment and reversal entry within 48 hours and tag employee record for year-end W-2/T4 reconciliation audit.',
+        escalationPath: 'Senior Payroll Specialist → Assistant Payroll Manager → Global Mobility / Tax Team (within 8 hours).',
+        checklist: [
+          { id: 'c1', text: 'Run duplicate-employee cross-check query across all 19 NA entities', done: true },
+          { id: 'c2', text: 'Verify CRA waiver / TD1 / W-8BEN documentation for active assignees', done: true },
+          { id: 'c3', text: 'Document W-2 / T4 split-year reporting reconciliation SOP', done: true }
+        ]
+      },
+      {
+        id: 'RSK-05',
+        title: 'SAP SuccessFactors-to-ADP Schema Drift & Employee Master Corruption',
+        category: 'Data Migration',
+        status: 'Escalated (WBS-05 RED)',
+        owner: 'HRIS / SAP SF Integration Lead',
+        region: 'All 19 NA Entities (9,000+ Staff)',
+        inherentP: 5, inherentI: 5,
+        residualP: 2, residualI: 4,
+        probPct: 0.80, resProbPct: 0.20,
+        costImpact: 14000,
+        reserveAlloc: 6200,
+        scheduleTask: 'BV-07',
+        scheduleFloat: '0d (Critical Path)',
+        wbsId: 'WBS-05',
+        wbsHealth: 'Red',
+        regulatoryBasis: 'SAP SuccessFactors-to-ADP data migration is the highest-risk integration boundary; unmapped custom picklists, effective-dated job info changes, or pay-group schema drift corrupt gross-to-net calculations and delay go-live.',
+        sourceTitle: 'SAP Learning — Preparing for SAP SuccessFactors Data Migration',
+        sourceUrl: 'https://learning.sap.com/courses/managing-human-capital-management-implementations-with-sap-activate/preparing-for-data-migration_a1b7be80-91a2-45a9-ac71-6425f7dd7553',
+        trigger: 'Integration error log > 0.5% rejected employee records OR any schema validation failure on pay-rate/bank-routing fields during BV-07 delta load.',
+        mitigationPlan: 'Enforce frozen SF-to-ADP field mapping specification (DoR/DoD gate), run automated Excel/Python pre-load schema validator on every delta file, and execute 2 full-volume parallel mock loads across all 7 directly owned payroll groups.',
+        contingencyPlan: 'Halt automated SF-to-ADP middleware batch, roll back ADP staging table to last clean pre-load snapshot, apply validated hotfix mapping script, and process critical new-hire/bank changes via controlled manual ADP upload.',
+        escalationPath: 'HRIS Integration Lead → Onshore Payroll Director & ADP Technical Architect (Immediate P1 War Room).',
+        checklist: [
+          { id: 'c1', text: 'Remediate WBS-05 custom pay-group schema mapping defect (ISS-01)', done: false },
+          { id: 'c2', text: 'Achieve < 0.1% rejection rate on Mock Load #2 across 9,000+ records', done: false },
+          { id: 'c3', text: 'Validate automated pre-load null/format check script on bank & tax fields', done: true }
+        ]
+      },
+      {
+        id: 'RSK-06',
+        title: 'YTD Statutory Caps & Garnishment Carryover Reconciliation Variance',
+        category: 'Data Migration',
+        status: 'Mitigating',
+        owner: 'ADP Implementation & Migration Lead',
+        region: '16 US + 3 CA Entities',
+        inherentP: 4, inherentI: 4,
+        residualP: 2, residualI: 3,
+        probPct: 0.55, resProbPct: 0.20,
+        costImpact: 9500,
+        reserveAlloc: 3500,
+        scheduleTask: 'BV-11',
+        scheduleFloat: '0d (Critical Path)',
+        wbsId: 'WBS-05',
+        wbsHealth: 'Red',
+        regulatoryBasis: 'Mid-year payroll cutovers must carry over exact YTD totals for FICA/Social Security, 401(k), CPP/QPP, EI, RRSP, and active court-ordered garnishments; penny variances cause over-deductions or statutory under-remittance.',
+        sourceTitle: 'SAP Learning — Data Migration Reconciliation Controls',
+        sourceUrl: 'https://learning.sap.com/courses/managing-human-capital-management-implementations-with-sap-activate/preparing-for-data-migration_a1b7be80-91a2-45a9-ac71-6425f7dd7553',
+        trigger: 'Parallel-run gross-to-net variance > 0.05% on YTD tax caps or any single active garnishment order missing from ADP carryover audit.',
+        mitigationPlan: 'Execute penny-for-penny control-total reconciliation comparing legacy ADP YTD registers against migrated balances by entity and wage type; require 100% manual audit of all active garnishment orders.',
+        contingencyPlan: 'Load verified YTD balance adjustment batch prior to first live pay run; if a cap breach occurs post-run, trigger automated refund/credit adjustment on next bi-weekly cycle and notify affected employees within 24 hours.',
+        escalationPath: 'ADP Migration Lead → Senior Payroll Specialist → Onshore Payroll Director (within 6 hours).',
+        checklist: [
+          { id: 'c1', text: 'Reconcile YTD FICA, CPP/QPP, and EI statutory ceilings to $0.00 variance', done: true },
+          { id: 'c2', text: '100% line-item audit of active US/Canada court garnishment orders', done: false },
+          { id: 'c3', text: 'Sign off Parallel Run #2 gross-to-net variance report (99.5%+ accuracy)', done: false }
+        ]
+      },
+      {
+        id: 'RSK-07',
+        title: 'Dual-Currency (USD/CAD) FX Conversion & Finance GL Out-of-Balance',
+        category: 'Data Migration',
+        status: 'Monitoring',
+        owner: 'Finance GL & Payroll Accounting Lead',
+        region: 'US ($4.5M+ USD) & CA ($2M+ CAD)',
+        inherentP: 3, inherentI: 3,
+        residualP: 1, residualI: 2,
+        probPct: 0.35, resProbPct: 0.10,
+        costImpact: 4500,
+        reserveAlloc: 1500,
+        scheduleTask: 'BV-13',
+        scheduleFloat: '2d Float',
+        wbsId: 'WBS-04',
+        wbsHealth: 'Amber',
+        regulatoryBasis: 'Consolidating separate US (USD) and Canadian (CAD) payroll registers into corporate Finance GL requires synchronized Bank of Canada / Fed FX spot rates and mapped cost-center accounts to avoid period-close out-of-balance entries.',
+        sourceTitle: 'Rippling — Dual-Currency Cross-Border Payroll & GL Reconciliation',
+        sourceUrl: 'https://www.rippling.com/en-CA/blog/cross-border-payroll-and-compliance',
+        trigger: 'GL trial balance variance > $100 between ADP payroll summary and corporate ERP journal import during dry run.',
+        mitigationPlan: 'Standardize automated ADP-to-GL interface mapping with locked period-end FX rate timestamps and run automated debit/credit zero-balance check before Finance posting.',
+        contingencyPlan: 'Post temporary FX variance clearing entry to designated suspense GL account with Controller approval, reconcile root cost-center code within 48 hours, and reverse suspense entry before monthly close.',
+        escalationPath: 'Finance GL Lead → Assistant Payroll Manager → Regional Financial Controller (within 12 hours).',
+        checklist: [
+          { id: 'c1', text: 'Verify USD & CAD cost-center GL mapping across all 19 entities', done: true },
+          { id: 'c2', text: 'Confirm locked FX spot rate source & timestamp rule with Treasury', done: true },
+          { id: 'c3', text: 'Complete zero-balance GL import test in Finance UAT', done: true }
+        ]
+      },
+      {
+        id: 'RSK-08',
+        title: 'Wednesday ADP Hard Submission Gate & Thu ACH/EFT Bank Cutoff Breach',
+        category: 'Cutover & Operations',
+        status: 'Active',
+        owner: 'Assistant Payroll Manager (Offshore Lead)',
+        region: 'US (NACHA ACH) & CA (Payments Canada EFT)',
+        inherentP: 4, inherentI: 5,
+        residualP: 2, residualI: 4,
+        probPct: 0.50, resProbPct: 0.15,
+        costImpact: 11000,
+        reserveAlloc: 3200,
+        scheduleTask: 'BV-15',
+        scheduleFloat: '0d (Critical Path)',
+        wbsId: 'WBS-03',
+        wbsHealth: 'Green',
+        regulatoryBasis: 'Bi-weekly settlement runs Mon–Wed processing with a non-negotiable Wednesday ADP submission lock to meet Thursday NACHA ACH (US) and Payments Canada EFT (Canada) banking transmission windows for Friday payday.',
+        sourceTitle: 'Bureau Veritas Bi-Weekly Settlement Gate & Cross-Border Banking Protocol',
+        sourceUrl: 'https://www.rippling.com/en-CA/blog/cross-border-payroll-and-compliance',
+        trigger: 'Unresolved high-priority payroll exceptions > 15 items at Wednesday 12:00 PM EST (9:30 PM IST) — 5 hours prior to ADP lock.',
+        mitigationPlan: 'Enforce Hybrid Scrumban + Stage-Gate intake cutoff (Tuesday 3:00 PM EST), conduct daily EST/IST shift standups, and pre-approve overtime shift coverage for the 8-person Noida squad on settlement Wednesdays.',
+        contingencyPlan: 'Approve clean-record batch (99%+ employees) on time to protect Thursday ACH/EFT bank funding, isolate unresolved exceptions into a controlled Thursday same-day ACH/wire off-cycle run, and notify impacted managers.',
+        escalationPath: 'Assistant Payroll Manager → Onshore Payroll Director & Treasury Banking Desk (within 1 hour).',
+        checklist: [
+          { id: 'c1', text: 'Enforce Tuesday 3:00 PM EST hard upstream intake cutoff', done: true },
+          { id: 'c2', text: 'Pre-validate Thursday NACHA ACH & Payments Canada EFT test files', done: true },
+          { id: 'c3', text: 'Confirm same-day emergency wire authority with Corporate Treasury', done: false }
+        ]
+      },
+      {
+        id: 'RSK-09',
+        title: 'EST–IST Handoff Bottleneck & Post-Cutover Shared-Mailbox Ticket Surge',
+        category: 'Cutover & Operations',
+        status: 'Mitigating',
+        owner: 'Senior Payroll Specialist (Shubham Mohanty)',
+        region: 'Noida Squad (IST) ↔ NA Stakeholders (EST)',
+        inherentP: 4, inherentI: 3,
+        residualP: 2, residualI: 2,
+        probPct: 0.65, resProbPct: 0.25,
+        costImpact: 3500,
+        reserveAlloc: 1100,
+        scheduleTask: 'BV-12',
+        scheduleFloat: '1d Float',
+        wbsId: 'WBS-02',
+        wbsHealth: 'Green',
+        regulatoryBasis: 'Cutover paydays historically spike employee inquiries (banking changes, tax withholdings, password resets) across the 16-entity US shared mailbox and 3 dedicated Canadian mailboxes, threatening the <48-hour TAT SLA.',
+        sourceTitle: 'Bureau Veritas Shared-Mailbox Triage & Hybrid Scrumban Governance',
+        sourceUrl: 'https://www.wrapbook.com/blog/managing-cross-border-payroll-for-us-workers-in-canada',
+        trigger: 'Shared-mailbox unassigned backlog > 120 tickets OR average first-response time > 18 hours during Go-Live Week 1.',
+        mitigationPlan: 'Deploy Jira/Confluence Scrumban WIP limits, pre-build Outlook triage templates & employee self-service FAQs (password reset, paystub walkthrough), and assign 2 Junior Associates exclusively to Tier-1 password/banking triage.',
+        contingencyPlan: 'Activate hypercare war-room rotation extending EST/IST coverage by 2 hours/day for 10 business days, temporarily pause non-urgent reporting tasks, and route Tier-1 portal resets to HR Service Desk.',
+        escalationPath: 'Senior Payroll Specialist → Assistant Payroll Manager → Onshore Payroll Director (within 4 hours).',
+        checklist: [
+          { id: 'c1', text: 'Publish employee Go-Live FAQ & ADP portal self-service guide', done: true },
+          { id: 'c2', text: 'Configure Outlook/Jira auto-tagging for Tax, Banking, Leave & Portal tickets', done: true },
+          { id: 'c3', text: 'Pre-schedule 10-day hypercare triage rota across 8-person Noida squad', done: true }
+        ]
+      },
+      {
+        id: 'RSK-10',
+        title: 'Parallel-Run Variance Sign-Off Delay & Rollback Readiness Gap (Go/No-Go)',
+        category: 'Cutover & Operations',
+        status: 'Monitoring',
+        owner: 'Onshore Payroll Director',
+        region: '7 Core NA Groups (1,300+ Direct Staff)',
+        inherentP: 2, inherentI: 5,
+        residualP: 1, residualI: 3,
+        probPct: 0.25, resProbPct: 0.10,
+        costImpact: 7000,
+        reserveAlloc: 750,
+        scheduleTask: 'BV-18',
+        scheduleFloat: '0d (Critical Path)',
+        wbsId: 'WBS-05',
+        wbsHealth: 'Red',
+        regulatoryBasis: 'Stage-Gate governance requires formal executive Go/No-Go sign-off with >=99.5% parallel-run accuracy across all US and Canadian pay groups before decommissioning legacy batch runs.',
+        sourceTitle: 'SAP Learning — Cutover Readiness & Parallel Run Governance',
+        sourceUrl: 'https://learning.sap.com/courses/managing-human-capital-management-implementations-with-sap-activate/preparing-for-data-migration_a1b7be80-91a2-45a9-ac71-6425f7dd7553',
+        trigger: 'Any of the 7 directly owned NA payroll groups lacks formal Director sign-off at T-48h before Go-Live cutover gate (BV-18).',
+        mitigationPlan: 'Conduct formal Stage-Gate Go/No-Go dress rehearsal 72 hours pre-cutover using objective DoD exit criteria (>=99.5% gross-to-net match, 0 P1 defects, verified bank test files).',
+        contingencyPlan: 'Invoke No-Go decision at T-48h gate, hold legacy ADP batch process active for one additional bi-weekly cycle (14-day buffer), remediate open defects in sprint backlog, and reschedule cutover to next clean pay period.',
+        escalationPath: 'Onshore Payroll Director → VP Human Resources & Regional CFO (Immediate Go/No-Go Committee).',
+        checklist: [
+          { id: 'c1', text: 'Lock formal DoD exit criteria for BV-18 Go/No-Go Stage-Gate', done: true },
+          { id: 'c2', text: 'Maintain hot-standby legacy ADP batch runbook for 1 extra cycle', done: true },
+          { id: 'c3', text: 'Obtain written Go/No-Go sign-off from Onshore Payroll Director', done: false }
+        ]
+      }
+    ];
+
+    const ASSUMPTIONS = [
+      { id: 'ASM-01', statement: 'Noida offshore squad maintains 100% live 9-hour EST overlap (6:30 PM–3:30 AM IST = 8:00 AM–5:00 PM EST) throughout cutover and 2-week hypercare.', status: 'Validated', impact: 'Loss of real-time sync delays exception triage by 12–24h, risking Wednesday ADP lock.', owner: 'Assistant Payroll Manager', links: 'RSK-08, RSK-09 · BV-12' },
+      { id: 'ASM-02', statement: 'ADP Global Payroll sandbox reflects production US federal/state and Canadian federal/provincial (incl. Quebec QPP) tax tables for current tax year.', status: 'Validated', impact: 'Parallel-run variance results would be invalid, invalidating BV-18 Go/No-Go sign-off.', owner: 'ADP Implementation Lead', links: 'RSK-01, RSK-03 · BV-09' },
+      { id: 'ASM-03', statement: 'No unplanned M&A entity additions or legal-entity restructures occur across the 19 NA entities during the 6-week migration & cutover window.', status: 'Monitoring', impact: 'New EIN/CRA Business Numbers would trigger mid-flight scope creep and CR re-baselining.', owner: 'Onshore Payroll Director', links: 'RSK-03, RSK-10 · WBS-04' },
+      { id: 'ASM-04', statement: 'Corporate Legal & DPO will complete Quebec Law 25 Privacy Impact Assessment (PIA) at least 5 business days before production PII cutover.', status: 'At Risk', impact: 'Unapproved Quebec PII transfer blocks offshore Noida processing for 3 Canadian entities.', owner: 'Legal Privacy / DPO', links: 'RSK-02, ISS-02 · BV-04' },
+      { id: 'ASM-05', statement: 'PM-controlled Contingency Reserve ($31,950 = 10% Revised BAC) remains ring-fenced for risk response without re-approval from Sponsor Management Reserve ($15,975).', status: 'Validated', impact: 'Slows emergency overtime or vendor hotfix authorization during P1 cutover incidents.', owner: 'PM / Finance Sponsor', links: 'All Risks · EVM Tracker' },
+      { id: 'ASM-06', statement: 'Corporate Treasury maintains pre-authorized same-day NACHA ACH and Payments Canada EFT emergency wire limits for payroll funding fallback.', status: 'Monitoring', impact: 'Prevents same-day exception recovery if Wednesday ADP lock misses a subset of records.', owner: 'Corporate Treasury', links: 'RSK-01, RSK-08 · BV-15' }
+    ];
+
+    const ISSUES = [
+      { id: 'ISS-01', title: 'SAP SF-to-ADP Custom Pay-Group Schema Mapping Defect (WBS-05 RED)', severity: 'Critical', status: 'In Progress', wbsLink: 'WBS-05 (RED · VAC -$3,782)', owner: 'HRIS / SAP SF Lead', dueDate: '2026-12-02', rootCause: '14 custom US cost-center and shift-differential fields failed schema validation during Mock Load #1.', actionPlan: 'Deploying hotfix XML mapping table, re-running automated Python pre-load validator, and scheduling Mock Load #2 validation sprint.' },
+      { id: 'ISS-02', title: 'Quebec Law 25 Cross-Border PIA Legal Review Backlog', severity: 'High', status: 'Escalated', wbsLink: 'WBS-01 (Green)', owner: 'Onshore Payroll Director', dueDate: '2026-12-04', rootCause: 'Legal requested updated sub-processor encryption & VDI access logs for the Noida offshore squad.', actionPlan: 'IT SecOps delivered VDI zero-download audit report; expedited DPO sign-off review booked for Tuesday EST.' },
+      { id: 'ISS-03', title: 'Canadian Record of Employment (ROE) XML Block-15B Formatting Variance', severity: 'High', status: 'In Progress', wbsLink: 'WBS-09 (Green)', owner: 'Canada Payroll Lead', dueDate: '2026-12-05', rootCause: 'Statutory holiday pay mapping in ADP split insurable earnings inconsistently across 2 Canadian entities.', actionPlan: 'ADP technical consultant applying CRA ROE Web XML patch; re-testing 25 sample termination records.' },
+      { id: 'ISS-04', title: 'Shared-Mailbox Triage Queue Backlog Spike During UAT Prep', severity: 'Medium', status: 'Mitigating', wbsLink: 'WBS-02 (Green)', owner: 'Senior Payroll Specialist (Shubham)', dueDate: '2026-12-03', rootCause: 'Dual workload of BAU bi-weekly settlement plus UAT defect re-testing pushed ticket volume +28%.', actionPlan: 'Re-balanced Scrumban WIP limits, delegated Tier-1 password resets to Junior Associates, restored <48-hr TAT.' },
+      { id: 'ISS-05', title: 'Minor USD/CAD FX Rounding Discrepancy ($42.18) in Trial GL Import', severity: 'Low', status: 'Open', wbsLink: 'WBS-04 (Amber)', owner: 'Finance GL Lead', dueDate: '2026-12-06', rootCause: 'ADP rounded CAD-to-USD sub-totals at entity level whereas ERP calculated FX at summary level.', actionPlan: 'Configured 4-decimal FX precision rule in GL connector and verified automated rounding tolerance.' }
+    ];
+
+    const DEPENDENCIES = [
+      { id: 'DEP-01', title: 'SAP SuccessFactors Employee Central Production Data Freeze', direction: 'Upstream', counterparty: 'HRIS / SAP SF Platform Team', gateWindow: 'T-72h before Cutover (Monday 5:00 PM EST)', scheduleTask: 'BV-07 (0d Float)', status: 'On Track', fallback: 'Delta-only manual freeze exception log approved by HRIS Lead.' },
+      { id: 'DEP-02', title: 'ADP Global Payroll Wednesday Hard Submission Lock', direction: 'Downstream', counterparty: 'ADP North America Processing', gateWindow: 'Every Settlement Wednesday 5:00 PM EST', scheduleTask: 'BV-15 (0d Float)', status: 'Critical Gate', fallback: 'Submit clean 99%+ batch on time; isolate exceptions to Thu off-cycle run.' },
+      { id: 'DEP-03', title: 'NACHA ACH (US) & Payments Canada EFT (CA) Bank Clearing', direction: 'External', counterparty: 'Corporate Treasury & Partner Banks', gateWindow: 'Settlement Thursday 2:00 PM EST Cutoff', scheduleTask: 'BV-16 (0d Float)', status: 'On Track', fallback: 'Emergency same-day Fedwire / Lynx transfer for critical funding shortfall.' },
+      { id: 'DEP-04', title: 'Quebec Law 25 PIA & PIPEDA DPA Legal Execution', direction: 'Upstream', counterparty: 'Corporate Legal & Privacy (DPO)', gateWindow: 'Minimum 5 Business Days Pre-Go-Live', scheduleTask: 'BV-04 (0d Float)', status: 'At Risk', fallback: 'Temporary onshore-only RBAC processing for Quebec entity until signed.' },
+      { id: 'DEP-05', title: 'Executive Go/No-Go Stage-Gate Sign-Off (7 Core NA Groups)', direction: 'Downstream', counterparty: 'Onshore Payroll Director & VP HR', gateWindow: 'T-48h Prior to Production Cutover', scheduleTask: 'BV-18 (0d Float)', status: 'Pending UAT', fallback: 'Hold legacy ADP batch run active for 1 additional bi-weekly cycle.' },
+      { id: 'DEP-06', title: 'Locked Bank of Canada / Fed USD-CAD Spot FX Rate Feed', direction: 'External', counterparty: 'Corporate Treasury / Finance ERP', gateWindow: 'Settlement Friday 10:00 AM EST (GL Close)', scheduleTask: 'BV-13 (2d Float)', status: 'On Track', fallback: 'Manual Treasury rate table upload with Controller verification.' }
+    ];
+
+    // =========================================================================
+    // APPLICATION STATE
+    // =========================================================================
+    const state = {
+      activeTab: 'risks',
+      scoreMode: 'inherent', // 'inherent' | 'residual'
+      categoryFilter: 'all',
+      severityFilter: 'all',
+      matrixFilter: null, // { p, i } | null
+      searchQuery: '',
+      selectedRiskId: null
+    };
+
+    let reserveChartInstance = null;
+
+    // =========================================================================
+    // HELPERS
+    // =========================================================================
+    function getScore(risk, mode = state.scoreMode) {
+      const p = mode === 'inherent' ? risk.inherentP : risk.residualP;
+      const i = mode === 'inherent' ? risk.inherentI : risk.residualI;
+      return { p, i, score: p * i };
+    }
+
+    function getSeverity(score) {
+      if (score >= 15) return 'Critical';
+      if (score >= 10) return 'High';
+      if (score >= 5) return 'Medium';
+      return 'Low';
+    }
+
+    function getSeverityStyles(sev) {
+      switch (sev) {
+        case 'Critical': return { badge: 'bg-red-100 text-red-800 border-red-200', cell: 'bg-red-50/90 border-red-200 hover:border-red-400', pill: 'bg-red-600 text-white hover:bg-red-700' };
+        case 'High': return { badge: 'bg-orange-100 text-orange-800 border-orange-200', cell: 'bg-orange-50/90 border-orange-200 hover:border-orange-400', pill: 'bg-orange-600 text-white hover:bg-orange-700' };
+        case 'Medium': return { badge: 'bg-amber-100 text-amber-800 border-amber-200', cell: 'bg-amber-50/80 border-amber-200 hover:border-amber-400', pill: 'bg-amber-600 text-white hover:bg-amber-700' };
+        default: return { badge: 'bg-emerald-100 text-emerald-800 border-emerald-200', cell: 'bg-emerald-50/80 border-emerald-200 hover:border-emerald-400', pill: 'bg-emerald-600 text-white hover:bg-emerald-700' };
+      }
+    }
+
+    function formatCurrency(val) {
+      return '$' + Math.round(val).toLocaleString('en-US');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2800);
+    }
+
+    function getFilteredRisks() {
+      const q = state.searchQuery.trim().toLowerCase();
+      return RISKS.filter(r => {
+        const { p, i, score } = getScore(r);
+        const sev = getSeverity(score);
+        if (state.categoryFilter !== 'all' && r.category !== state.categoryFilter) return false;
+        if (state.severityFilter !== 'all' && sev !== state.severityFilter) return false;
+        if (state.matrixFilter && (p !== state.matrixFilter.p || i !== state.matrixFilter.i)) return false;
+        if (q) {
+          const hay = `${r.id} ${r.title} ${r.category} ${r.owner} ${r.scheduleTask} ${r.wbsId} ${r.trigger} ${r.contingencyPlan} ${r.region}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function filterGenericList(list) {
+      const q = state.searchQuery.trim().toLowerCase();
+      if (!q) return list;
+      return list.filter(item => Object.values(item).join(' ').toLowerCase().includes(q));
+    }
+
+    // =========================================================================
+    // RENDER KPIs & HEATMAP
+    // =========================================================================
+    function renderKPIs() {
+      let crit = 0, high = 0, med = 0, low = 0;
+      let totalInherentEMV = 0, totalResidualEMV = 0;
+      RISKS.forEach(r => {
+        const { score } = getScore(r);
+        const sev = getSeverity(score);
+        if (sev === 'Critical') crit++;
+        else if (sev === 'High') high++;
+        else if (sev === 'Medium') med++;
+        else low++;
+        totalInherentEMV += r.probPct * r.costImpact;
+        totalResidualEMV += r.resProbPct * r.costImpact;
+      });
+
+      const critHigh = crit + high;
+      const countEl = document.getElementById('kpi-exposure-count');
+      const subEl = document.getElementById('kpi-exposure-sub');
+      const noteEl = document.getElementById('kpi-exposure-note');
+      const emvEl = document.getElementById('kpi-emv-note');
+
+      countEl.textContent = `${critHigh} / 10`;
+      countEl.className = `text-2xl font-extrabold ${critHigh > 0 ? 'text-red-600' : 'text-emerald-600'}`;
+      subEl.textContent = state.scoreMode === 'inherent' ? 'Inherent' : 'Residual';
+      noteEl.textContent = `${crit} Critical · ${high} High · ${med} Med · ${low} Low`;
+      emvEl.textContent = state.scoreMode === 'inherent'
+        ? `100% allocated · Inherent EMV ${formatCurrency(totalInherentEMV)}`
+        : `100% allocated · Residual EMV ${formatCurrency(totalResidualEMV)} (-${Math.round((1 - totalResidualEMV / totalInherentEMV) * 100)}%)`;
+    }
+
+    function renderHeatmap() {
+      const grid = document.getElementById('heatmap-grid');
+      const probLabels = { 5: '5 · Almost', 4: '4 · Likely', 3: '3 · Possible', 2: '2 · Unlikely', 1: '1 · Rare' };
+      let html = '';
+
+      for (let p = 5; p >= 1; p--) {
+        html += `<div class="flex items-center justify-end pr-2 text-[11px] font-semibold text-slate-600">${probLabels[p]}</div>`;
+        for (let i = 1; i <= 5; i++) {
+          const score = p * i;
+          const sev = getSeverity(score);
+          const styles = getSeverityStyles(sev);
+          const cellRisks = RISKS.filter(r => {
+            const s = getScore(r);
+            return s.p === p && s.i === i;
+          });
+          const isActive = state.matrixFilter && state.matrixFilter.p === p && state.matrixFilter.i === i;
+
+          html += `
+            <div data-p="${p}" data-i="${i}" class="heatmap-cell ${styles.cell} ${isActive ? 'active-cell' : ''} border rounded-lg p-1.5 min-h-[54px] flex flex-col justify-between cursor-pointer select-none">
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] font-bold text-slate-500/80">${score}</span>
+                ${cellRisks.length > 0 ? `<span class="text-[10px] font-extrabold text-oxford-900">${cellRisks.length}</span>` : ''}
+              </div>
+              <div class="flex flex-wrap gap-1 mt-1">
+                ${cellRisks.map(r => `
+                  <button type="button" data-open-risk="${r.id}" class="px-1.5 py-0.5 rounded text-[10px] font-bold leading-none shadow-2xs transition ${styles.pill}" title="${r.title}">
+                    ${r.id}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        }
+      }
+      grid.innerHTML = html;
+
+      // Active matrix badge
+      const badge = document.getElementById('active-matrix-badge');
+      if (state.matrixFilter) {
+        badge.classList.remove('hidden');
+        badge.classList.add('inline-flex');
+        document.getElementById('active-matrix-text').textContent = `Matrix: P${state.matrixFilter.p} × I${state.matrixFilter.i} (Score ${state.matrixFilter.p * state.matrixFilter.i})`;
+      } else {
+        badge.classList.add('hidden');
+        badge.classList.remove('inline-flex');
+      }
+
+      // Bind cell click & pill click
+      grid.querySelectorAll('.heatmap-cell').forEach(cell => {
+        cell.addEventListener('click', (e) => {
+          const pill = e.target.closest('[data-open-risk]');
+          if (pill) {
+            e.stopPropagation();
+            openDrawer(pill.getAttribute('data-open-risk'));
+            return;
+          }
+          const p = parseInt(cell.getAttribute('data-p'), 10);
+          const i = parseInt(cell.getAttribute('data-i'), 10);
+          if (state.matrixFilter && state.matrixFilter.p === p && state.matrixFilter.i === i) {
+            state.matrixFilter = null;
+          } else {
+            state.matrixFilter = { p, i };
+            state.activeTab = 'risks';
+            updateTabUI();
+          }
+          renderAll();
+        });
+      });
+    }
+
+    function renderChart() {
+      const categories = ['Cross-Border Compliance', 'Data Migration', 'Cutover & Operations'];
+      const reserveData = categories.map(c => RISKS.filter(r => r.category === c).reduce((a, b) => a + b.reserveAlloc, 0));
+      const inherentEmv = categories.map(c => Math.round(RISKS.filter(r => r.category === c).reduce((a, b) => a + (b.probPct * b.costImpact), 0)));
+      const residualEmv = categories.map(c => Math.round(RISKS.filter(r => r.category === c).reduce((a, b) => a + (b.resProbPct * b.costImpact), 0)));
+
+      const ctx = document.getElementById('reserveChart').getContext('2d');
+      if (reserveChartInstance) reserveChartInstance.destroy();
+
+      reserveChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: ['Compliance (4)', 'Data Migration (3)', 'Cutover & Ops (3)'],
+          datasets: [
+            { label: 'Inherent EMV ($)', data: inherentEmv, backgroundColor: '#EF4444', borderRadius: 4, barPercentage: 0.78 },
+            { label: 'Allocated Reserve ($)', data: reserveData, backgroundColor: '#2563EB', borderRadius: 4, barPercentage: 0.78 },
+            { label: 'Residual EMV ($)', data: residualEmv, backgroundColor: '#10B981', borderRadius: 4, barPercentage: 0.78 }
+          ]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'bottom', labels: { boxWidth: 10, font: { family: 'Inter', size: 11, weight: '600' }, color: '#334155' } },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => `${ctx.dataset.label}: $${ctx.parsed.x.toLocaleString()}`
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { color: '#F1F5F9' },
+              ticks: { callback: v => '$' + (v / 1000) + 'k', font: { family: 'Inter', size: 11 }, color: '#64748B' }
+            },
+            y: {
+              grid: { display: false },
+              ticks: { font: { family: 'Inter', size: 11, weight: '600' }, color: '#0F172A' }
+            }
+          }
+        }
+      });
+    }
+
+    // =========================================================================
+    // RENDER RAID REGISTER TABLES
+    // =========================================================================
+    function renderTable() {
+      const container = document.getElementById('raid-table-container');
+      const riskFilterBar = document.getElementById('risk-filters-bar');
+
+      if (state.activeTab === 'risks') {
+        riskFilterBar.classList.remove('hidden');
+        const rows = getFilteredRisks();
+        document.getElementById('tab-count-risks').textContent = rows.length;
+
+        if (rows.length === 0) {
+          container.innerHTML = `
+            <div class="p-10 text-center text-slate-500">
+              <p class="font-semibold text-oxford-800">No risks match the active filters.</p>
+              <p class="text-xs mt-1">Try clearing the heatmap cell selection or resetting your search.</p>
+            </div>`;
+          return;
+        }
+
+        container.innerHTML = `
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                <th class="py-3 px-4">ID &amp; Risk Title</th>
+                <th class="py-3 px-3">Score (${state.scoreMode === 'inherent' ? 'Inherent' : 'Residual'})</th>
+                <th class="py-3 px-3">Owner</th>
+                <th class="py-3 px-3">Schedule &amp; WBS</th>
+                <th class="py-3 px-3">Reserve / EMV</th>
+                <th class="py-3 px-3 hidden xl:table-cell">Mitigation Trigger</th>
+                <th class="py-3 px-4 text-right no-print">Action</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-xs">
+              ${rows.map(r => {
+                const { p, i, score } = getScore(r);
+                const sev = getSeverity(score);
+                const st = getSeverityStyles(sev);
+                const emv = (state.scoreMode === 'inherent' ? r.probPct : r.resProbPct) * r.costImpact;
+                const wbsBadge = r.wbsHealth === 'Red'
+                  ? 'bg-red-50 text-red-700 border-red-200'
+                  : r.wbsHealth === 'Amber' ? 'bg-amber-50 text-amber-700 border-amber-200' : 'bg-emerald-50 text-emerald-700 border-emerald-200';
+                return `
+                  <tr data-risk-row="${r.id}" class="hover:bg-blue-50/40 cursor-pointer transition">
+                    <td class="py-3.5 px-4 max-w-xs">
+                      <div class="flex items-center gap-2 mb-0.5">
+                        <span class="font-extrabold text-cobalt-700">${r.id}</span>
+                        <span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-semibold">${r.category}</span>
+                      </div>
+                      <div class="font-bold text-oxford-900 leading-snug">${r.title}</div>
+                      <div class="text-[11px] text-slate-500 mt-0.5">${r.region}</div>
+                    </td>
+                    <td class="py-3.5 px-3 whitespace-nowrap">
+                      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border font-bold ${st.badge}">
+                        <span>${score}</span>
+                        <span class="opacity-70 font-semibold">(${p}×${i})</span>
+                        <span>${sev}</span>
+                      </span>
+                    </td>
+                    <td class="py-3.5 px-3 text-slate-700 font-medium">${r.owner}</td>
+                    <td class="py-3.5 px-3 whitespace-nowrap">
+                      <div class="font-bold text-oxford-800">${r.scheduleTask} <span class="text-[10px] font-semibold ${r.scheduleFloat.includes('0d') ? 'text-red-600' : 'text-slate-500'}">· ${r.scheduleFloat}</span></div>
+                      <span class="inline-block mt-1 px-1.5 py-0.5 rounded border text-[10px] font-bold ${wbsBadge}">${r.wbsId} · ${r.wbsHealth}</span>
+                    </td>
+                    <td class="py-3.5 px-3 whitespace-nowrap">
+                      <div class="font-extrabold text-oxford-900">${formatCurrency(r.reserveAlloc)}</div>
+                      <div class="text-[11px] text-slate-500">EMV: ${formatCurrency(emv)}</div>
+                    </td>
+                    <td class="py-3.5 px-3 max-w-xs hidden xl:table-cell text-slate-600 leading-relaxed">
+                      ${r.trigger}
+                    </td>
+                    <td class="py-3.5 px-4 text-right whitespace-nowrap no-print">
+                      <button type="button" data-open-btn="${r.id}" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-cobalt-600 hover:text-white text-oxford-800 font-semibold transition">
+                        <span>Inspect</span>
+                        <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                      </button>
+                    </td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        `;
+
+        container.querySelectorAll('[data-risk-row]').forEach(tr => {
+          tr.addEventListener('click', () => openDrawer(tr.getAttribute('data-risk-row')));
+        });
+      } else if (state.activeTab === 'assumptions') {
+        riskFilterBar.classList.add('hidden');
+        const rows = filterGenericList(ASSUMPTIONS);
+        document.getElementById('tab-count-assumptions').textContent = rows.length;
+        container.innerHTML = `
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                <th class="py-3 px-4">ID</th>
+                <th class="py-3 px-4">Assumption Statement</th>
+                <th class="py-3 px-3">Status</th>
+                <th class="py-3 px-3">Impact If Invalidated</th>
+                <th class="py-3 px-3">Owner</th>
+                <th class="py-3 px-4">Linked Risks / Schedule</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-xs">
+              ${rows.map(a => {
+                const stCls = a.status === 'At Risk' ? 'bg-red-100 text-red-800' : a.status === 'Monitoring' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800';
+                return `
+                  <tr class="hover:bg-slate-50/80">
+                    <td class="py-3.5 px-4 font-extrabold text-cobalt-700 whitespace-nowrap">${a.id}</td>
+                    <td class="py-3.5 px-4 font-medium text-oxford-900 max-w-md leading-relaxed">${a.statement}</td>
+                    <td class="py-3.5 px-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded-full font-bold ${stCls}">${a.status}</span></td>
+                    <td class="py-3.5 px-3 text-slate-600 max-w-xs leading-relaxed">${a.impact}</td>
+                    <td class="py-3.5 px-3 font-medium text-slate-700 whitespace-nowrap">${a.owner}</td>
+                    <td class="py-3.5 px-4 font-semibold text-oxford-800 whitespace-nowrap">${a.links}</td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>`;
+      } else if (state.activeTab === 'issues') {
+        riskFilterBar.classList.add('hidden');
+        const rows = filterGenericList(ISSUES);
+        document.getElementById('tab-count-issues').textContent = rows.length;
+        container.innerHTML = `
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                <th class="py-3 px-4">ID &amp; Active Issue</th>
+                <th class="py-3 px-3">Severity</th>
+                <th class="py-3 px-3">WBS / EVM Link</th>
+                <th class="py-3 px-3">Owner &amp; Target</th>
+                <th class="py-3 px-4">Active Resolution Plan</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-xs">
+              ${rows.map(is => {
+                const st = getSeverityStyles(is.severity);
+                return `
+                  <tr class="hover:bg-slate-50/80">
+                    <td class="py-3.5 px-4 max-w-xs">
+                      <div class="flex items-center gap-2 mb-0.5">
+                        <span class="font-extrabold text-cobalt-700">${is.id}</span>
+                        <span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-semibold">${is.status}</span>
+                      </div>
+                      <div class="font-bold text-oxford-900">${is.title}</div>
+                      <div class="text-[11px] text-slate-500 mt-0.5">${is.rootCause}</div>
+                    </td>
+                    <td class="py-3.5 px-3 whitespace-nowrap"><span class="px-2.5 py-0.5 rounded-full border font-bold ${st.badge}">${is.severity}</span></td>
+                    <td class="py-3.5 px-3 font-semibold text-oxford-800 whitespace-nowrap">${is.wbsLink}</td>
+                    <td class="py-3.5 px-3 whitespace-nowrap">
+                      <div class="font-semibold text-slate-800">${is.owner}</div>
+                      <div class="text-[11px] text-slate-500">Due: ${is.dueDate}</div>
+                    </td>
+                    <td class="py-3.5 px-4 text-slate-600 max-w-sm leading-relaxed">${is.actionPlan}</td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>`;
+      } else {
+        riskFilterBar.classList.add('hidden');
+        const rows = filterGenericList(DEPENDENCIES);
+        document.getElementById('tab-count-dependencies').textContent = rows.length;
+        container.innerHTML = `
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                <th class="py-3 px-4">ID &amp; Dependency</th>
+                <th class="py-3 px-3">Type</th>
+                <th class="py-3 px-3">Counterparty</th>
+                <th class="py-3 px-3">Hard Gate / Window</th>
+                <th class="py-3 px-3">Schedule Link</th>
+                <th class="py-3 px-4">Fallback Protocol</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-xs">
+              ${rows.map(d => {
+                const stCls = d.status === 'At Risk' || d.status === 'Critical Gate' ? 'bg-red-100 text-red-800' : d.status === 'Pending UAT' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800';
+                return `
+                  <tr class="hover:bg-slate-50/80">
+                    <td class="py-3.5 px-4 max-w-xs">
+                      <div class="flex items-center gap-2 mb-0.5">
+                        <span class="font-extrabold text-cobalt-700">${d.id}</span>
+                        <span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold ${stCls}">${d.status}</span>
+                      </div>
+                      <div class="font-bold text-oxford-900">${d.title}</div>
+                    </td>
+                    <td class="py-3.5 px-3 font-semibold text-slate-700 whitespace-nowrap">${d.direction}</td>
+                    <td class="py-3.5 px-3 text-slate-700">${d.counterparty}</td>
+                    <td class="py-3.5 px-3 font-medium text-oxford-800">${d.gateWindow}</td>
+                    <td class="py-3.5 px-3 font-bold whitespace-nowrap ${d.scheduleTask.includes('0d') ? 'text-red-700' : 'text-slate-700'}">${d.scheduleTask}</td>
+                    <td class="py-3.5 px-4 text-slate-600 max-w-xs leading-relaxed">${d.fallback}</td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>`;
+      }
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // =========================================================================
+    // RISK DETAIL & CONTINGENCY DRAWER
+    // =========================================================================
+    function openDrawer(riskId) {
+      const idx = RISKS.findIndex(r => r.id === riskId);
+      if (idx === -1) return;
+      state.selectedRiskId = riskId;
+      const r = RISKS[idx];
+
+      const inhScore = r.inherentP * r.inherentI;
+      const resScore = r.residualP * r.residualI;
+      const reductionPct = Math.round((1 - resScore / inhScore) * 100);
+      const inhSev = getSeverity(inhScore);
+      const resSev = getSeverity(resScore);
+      const doneCount = r.checklist.filter(c => c.done).length;
+      const readyPct = Math.round((doneCount / r.checklist.length) * 100);
+
+      document.getElementById('drawer-id').textContent = r.id;
+      document.getElementById('drawer-category').textContent = r.category;
+      document.getElementById('drawer-status').textContent = r.status;
+      document.getElementById('drawer-title').textContent = r.title;
+      document.getElementById('drawer-counter').textContent = `${idx + 1} of ${RISKS.length}`;
+
+      document.getElementById('drawer-body').innerHTML = `
+        <!-- Score Progression -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50 rounded-xl p-4 border border-slate-200">
+          <div>
+            <div class="text-[11px] font-semibold uppercase text-slate-500">Inherent Score</div>
+            <div class="mt-1 flex items-center gap-2">
+              <span class="text-xl font-extrabold text-red-700">${inhScore}</span>
+              <span class="px-2 py-0.5 rounded-full text-xs font-bold border ${getSeverityStyles(inhSev).badge}">${inhSev} (${r.inherentP}×${r.inherentI})</span>
+            </div>
+          </div>
+          <div>
+            <div class="text-[11px] font-semibold uppercase text-slate-500">Post-Mitigation Residual</div>
+            <div class="mt-1 flex items-center gap-2">
+              <span class="text-xl font-extrabold text-emerald-700">${resScore}</span>
+              <span class="px-2 py-0.5 rounded-full text-xs font-bold border ${getSeverityStyles(resSev).badge}">${resSev} (${r.residualP}×${r.residualI})</span>
+            </div>
+          </div>
+          <div>
+            <div class="text-[11px] font-semibold uppercase text-slate-500">Exposure Reduction</div>
+            <div class="mt-1 text-xl font-extrabold text-cobalt-700">-${reductionPct}%</div>
+            <div class="text-[11px] text-slate-500">Risk Owner: ${r.owner}</div>
+          </div>
+        </div>
+
+        <!-- Cross-Project Schedule & EVM Traceability -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+          <div class="p-3 rounded-lg border border-slate-200 bg-white">
+            <div class="text-[10px] font-semibold uppercase text-slate-500">Schedule Task</div>
+            <div class="font-extrabold text-oxford-900 mt-0.5">${r.scheduleTask}</div>
+            <div class="text-[11px] ${r.scheduleFloat.includes('0d') ? 'text-red-600 font-semibold' : 'text-slate-500'}">${r.scheduleFloat}</div>
+          </div>
+          <div class="p-3 rounded-lg border border-slate-200 bg-white">
+            <div class="text-[10px] font-semibold uppercase text-slate-500">EVM WBS Link</div>
+            <div class="font-extrabold text-oxford-900 mt-0.5">${r.wbsId}</div>
+            <div class="text-[11px] font-semibold ${r.wbsHealth === 'Red' ? 'text-red-600' : r.wbsHealth === 'Amber' ? 'text-amber-600' : 'text-emerald-600'}">Status: ${r.wbsHealth}</div>
+          </div>
+          <div class="p-3 rounded-lg border border-slate-200 bg-white">
+            <div class="text-[10px] font-semibold uppercase text-slate-500">Reserve Allocated</div>
+            <div class="font-extrabold text-emerald-700 mt-0.5">${formatCurrency(r.reserveAlloc)}</div>
+            <div class="text-[11px] text-slate-500">of $31,950 PM Pool</div>
+          </div>
+          <div class="p-3 rounded-lg border border-slate-200 bg-white">
+            <div class="text-[10px] font-semibold uppercase text-slate-500">Cost Impact / EMV</div>
+            <div class="font-extrabold text-oxford-900 mt-0.5">${formatCurrency(r.costImpact)}</div>
+            <div class="text-[11px] text-slate-500">Inh. EMV: ${formatCurrency(r.probPct * r.costImpact)}</div>
+          </div>
+        </div>
+
+        <!-- Early Warning Trigger -->
+        <div class="rounded-xl border border-amber-200 bg-amber-50/70 p-4">
+          <div class="text-xs font-bold uppercase tracking-wider text-amber-900 flex items-center gap-1.5 mb-1">
+            <i data-lucide="bell-ring" class="w-4 h-4 text-amber-600"></i>
+            Mitigation Trigger (Early-Warning Threshold)
+          </div>
+          <p class="text-xs sm:text-sm text-amber-950 leading-relaxed font-medium">${r.trigger}</p>
+        </div>
+
+        <!-- Preventive Mitigation Plan -->
+        <div class="space-y-1.5">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-oxford-800 flex items-center gap-1.5">
+            <i data-lucide="shield-check" class="w-4 h-4 text-cobalt-600"></i>
+            Preventive Mitigation Strategy
+          </h4>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed bg-white border border-slate-200 rounded-xl p-3.5">${r.mitigationPlan}</p>
+        </div>
+
+        <!-- Contingency & Rollback Plan -->
+        <div class="space-y-1.5">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-oxford-800 flex items-center gap-1.5">
+            <i data-lucide="life-buoy" class="w-4 h-4 text-red-600"></i>
+            Contingency &amp; Rollback Plan
+          </h4>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed bg-red-50/40 border border-red-200 rounded-xl p-3.5">${r.contingencyPlan}</p>
+          <p class="text-xs text-slate-500 pt-1"><strong class="text-oxford-800">Escalation Path:</strong> ${r.escalationPath}</p>
+        </div>
+
+        <!-- Regulatory / Technical Basis -->
+        <div class="space-y-1.5">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-oxford-800 flex items-center gap-1.5">
+            <i data-lucide="book-open" class="w-4 h-4 text-slate-600"></i>
+            Regulatory &amp; Technical Basis
+          </h4>
+          <div class="text-xs sm:text-sm text-slate-700 leading-relaxed bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+            <p>${r.regulatoryBasis}</p>
+            <a href="${r.sourceUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold text-cobalt-600 hover:underline mt-2">
+              <span>Source: ${r.sourceTitle}</span>
+              <i data-lucide="external-link" class="w-3 h-3"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Interactive Control Readiness Checklist -->
+        <div class="rounded-xl border border-slate-200 p-4 bg-white">
+          <div class="flex items-center justify-between mb-2">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-oxford-800">Control Readiness Checklist</h4>
+            <span id="drawer-ready-pct" class="text-xs font-extrabold text-cobalt-700">${readyPct}% Ready (${doneCount}/${r.checklist.length})</span>
+          </div>
+          <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mb-3">
+            <div id="drawer-ready-bar" class="h-full bg-cobalt-600 transition-all duration-300" style="width: ${readyPct}%"></div>
+          </div>
+          <div class="space-y-2">
+            ${r.checklist.map(item => `
+              <label class="flex items-start gap-2.5 text-xs text-slate-700 cursor-pointer hover:text-oxford-900">
+                <input type="checkbox" data-check-id="${item.id}" ${item.done ? 'checked' : ''} class="mt-0.5 rounded border-slate-300 text-cobalt-600 focus:ring-cobalt-500" />
+                <span class="${item.done ? 'line-through text-slate-400' : ''}">${item.text}</span>
+              </label>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      // Bind interactive checklist checkboxes
+      document.querySelectorAll('#drawer-body input[data-check-id]').forEach(cb => {
+        cb.addEventListener('change', () => {
+          const cid = cb.getAttribute('data-check-id');
+          const target = r.checklist.find(x => x.id === cid);
+          if (target) target.done = cb.checked;
+          const dc = r.checklist.filter(c => c.done).length;
+          const pct = Math.round((dc / r.checklist.length) * 100);
+          document.getElementById('drawer-ready-pct').textContent = `${pct}% Ready (${dc}/${r.checklist.length})`;
+          document.getElementById('drawer-ready-bar').style.width = `${pct}%`;
+          const span = cb.nextElementSibling;
+          if (span) {
+            span.classList.toggle('line-through', cb.checked);
+            span.classList.toggle('text-slate-400', cb.checked);
+          }
+        });
+      });
+
+      const overlay = document.getElementById('drawer-overlay');
+      const backdrop = document.getElementById('drawer-backdrop');
+      const panel = document.getElementById('drawer-panel');
+      overlay.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        backdrop.classList.remove('opacity-0');
+        panel.classList.remove('translate-x-full');
+      });
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeDrawer() {
+      const overlay = document.getElementById('drawer-overlay');
+      const backdrop = document.getElementById('drawer-backdrop');
+      const panel = document.getElementById('drawer-panel');
+      backdrop.classList.add('opacity-0');
+      panel.classList.add('translate-x-full');
+      setTimeout(() => {
+        overlay.classList.add('hidden');
+        state.selectedRiskId = null;
+      }, 220);
+    }
+
+    // =========================================================================
+    // UI UPDATES & EVENT LISTENERS
+    // =========================================================================
+    function updateTabUI() {
+      document.querySelectorAll('.raid-tab').forEach(btn => {
+        const isCurrent = btn.getAttribute('data-tab') === state.activeTab;
+        btn.className = isCurrent
+          ? 'raid-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap transition bg-oxford-900 text-white'
+          : 'raid-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition text-slate-600 hover:bg-slate-100';
+        const span = btn.querySelector('span');
+        if (span) {
+          span.className = isCurrent
+            ? 'ml-1 px-1.5 py-0.5 rounded-full text-[11px] bg-white/20'
+            : 'ml-1 px-1.5 py-0.5 rounded-full text-[11px] bg-slate-200 text-slate-700';
+        }
+      });
+    }
+
+    function renderAll() {
+      renderKPIs();
+      renderHeatmap();
+      renderTable();
+    }
+
+    function exportCSV() {
+      let headers = [];
+      let dataRows = [];
+      let filename = `BV_RAID_${state.activeTab}.csv`;
+
+      if (state.activeTab === 'risks') {
+        headers = ['ID', 'Category', 'Title', 'Owner', 'Inherent_P', 'Inherent_I', 'Inherent_Score', 'Residual_P', 'Residual_I', 'Residual_Score', 'Schedule_Task', 'WBS_ID', 'Reserve_USD', 'Cost_Impact_USD', 'Mitigation_Trigger', 'Mitigation_Plan', 'Contingency_Plan'];
+        dataRows = getFilteredRisks().map(r => [
+          r.id, r.category, r.title, r.owner, r.inherentP, r.inherentI, r.inherentP * r.inherentI,
+          r.residualP, r.residualI, r.residualP * r.residualI, r.scheduleTask, r.wbsId,
+          r.reserveAlloc, r.costImpact, r.trigger, r.mitigationPlan, r.contingencyPlan
+        ]);
+      } else if (state.activeTab === 'assumptions') {
+        headers = ['ID', 'Statement', 'Status', 'Impact_If_Invalidated', 'Owner', 'Linked_Items'];
+        dataRows = filterGenericList(ASSUMPTIONS).map(a => [a.id, a.statement, a.status, a.impact, a.owner, a.links]);
+      } else if (state.activeTab === 'issues') {
+        headers = ['ID', 'Title', 'Severity', 'Status', 'WBS_Link', 'Owner', 'Due_Date', 'Root_Cause', 'Action_Plan'];
+        dataRows = filterGenericList(ISSUES).map(i => [i.id, i.title, i.severity, i.status, i.wbsLink, i.owner, i.dueDate, i.rootCause, i.actionPlan]);
+      } else {
+        headers = ['ID', 'Title', 'Direction', 'Counterparty', 'Gate_Window', 'Schedule_Task', 'Status', 'Fallback'];
+        dataRows = filterGenericList(DEPENDENCIES).map(d => [d.id, d.title, d.direction, d.counterparty, d.gateWindow, d.scheduleTask, d.status, d.fallback]);
+      }
+
+      const esc = v => '"' + String(v).replace(/"/g, '""') + '"';
+      const csv = [headers.map(esc).join(','), ...dataRows.map(row => row.map(esc).join(','))].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`Exported ${dataRows.length} ${state.activeTab} rows to ${filename}`);
+    }
+
+    // Bind static controls
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.raid-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeTab = btn.getAttribute('data-tab');
+          updateTabUI();
+          renderTable();
+        });
+      });
+
+      document.getElementById('mode-inherent').addEventListener('click', () => {
+        state.scoreMode = 'inherent';
+        state.matrixFilter = null;
+        document.getElementById('mode-inherent').className = 'px-2.5 py-1 rounded-md text-xs font-semibold bg-oxford-900 text-white shadow-xs transition';
+        document.getElementById('mode-residual').className = 'px-2.5 py-1 rounded-md text-xs font-semibold text-slate-600 hover:text-oxford-900 transition';
+        renderAll();
+      });
+
+      document.getElementById('mode-residual').addEventListener('click', () => {
+        state.scoreMode = 'residual';
+        state.matrixFilter = null;
+        document.getElementById('mode-residual').className = 'px-2.5 py-1 rounded-md text-xs font-semibold bg-emerald-700 text-white shadow-xs transition';
+        document.getElementById('mode-inherent').className = 'px-2.5 py-1 rounded-md text-xs font-semibold text-slate-600 hover:text-oxford-900 transition';
+        renderAll();
+      });
+
+      document.getElementById('category-filter').addEventListener('change', (e) => {
+        state.categoryFilter = e.target.value;
+        renderTable();
+      });
+
+      document.querySelectorAll('.sev-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.severityFilter = btn.getAttribute('data-sev');
+          document.querySelectorAll('.sev-pill').forEach(b => {
+            const active = b.getAttribute('data-sev') === state.severityFilter;
+            const s = b.getAttribute('data-sev');
+            if (active) {
+              b.className = 'sev-pill px-2.5 py-1 rounded-full text-xs font-semibold bg-oxford-900 text-white';
+            } else if (s === 'Critical') b.className = 'sev-pill px-2.5 py-1 rounded-full text-xs font-semibold bg-red-50 text-red-700 hover:bg-red-100';
+            else if (s === 'High') b.className = 'sev-pill px-2.5 py-1 rounded-full text-xs font-semibold bg-orange-50 text-orange-700 hover:bg-orange-100';
+            else if (s === 'Medium') b.className = 'sev-pill px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 hover:bg-amber-100';
+            else if (s === 'Low') b.className = 'sev-pill px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 hover:bg-emerald-100';
+            else b.className = 'sev-pill px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200';
+          });
+          renderTable();
+        });
+      });
+
+      document.getElementById('search-input').addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        renderTable();
+      });
+
+      document.getElementById('btn-clear-matrix').addEventListener('click', () => {
+        state.matrixFilter = null;
+        renderAll();
+      });
+
+      document.getElementById('btn-reset-filters').addEventListener('click', () => {
+        state.categoryFilter = 'all';
+        state.severityFilter = 'all';
+        state.matrixFilter = null;
+        state.searchQuery = '';
+        document.getElementById('category-filter').value = 'all';
+        document.getElementById('search-input').value = '';
+        document.querySelector('.sev-pill[data-sev="all"]').click();
+        renderAll();
+        showToast('Filters reset');
+      });
+
+      document.getElementById('btn-close-drawer').addEventListener('click', closeDrawer);
+      document.getElementById('drawer-backdrop').addEventListener('click', closeDrawer);
+
+      document.getElementById('btn-prev-risk').addEventListener('click', () => {
+        const idx = RISKS.findIndex(r => r.id === state.selectedRiskId);
+        if (idx !== -1) openDrawer(RISKS[(idx - 1 + RISKS.length) % RISKS.length].id);
+      });
+
+      document.getElementById('btn-next-risk').addEventListener('click', () => {
+        const idx = RISKS.findIndex(r => r.id === state.selectedRiskId);
+        if (idx !== -1) openDrawer(RISKS[(idx + 1) % RISKS.length].id);
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && state.selectedRiskId) closeDrawer();
+      });
+
+      document.getElementById('btn-export-csv').addEventListener('click', exportCSV);
+      document.getElementById('btn-print').addEventListener('click', () => window.print());
+
+      renderAll();
+      renderChart();
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
